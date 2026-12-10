@@ -161,6 +161,13 @@ h1 {
   line-height: 1;
 }
 
+.project-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
 .project-card {
   overflow: hidden;
   border: 1px solid var(--line);
@@ -223,7 +230,7 @@ h1 {
   font-weight: 650;
 }
 
-.project-links {
+.entry-links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
@@ -317,6 +324,11 @@ footer p {
   .work,
   .principles {
     padding-block: 4rem;
+  }
+
+  .project-heading {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .principle-grid {
