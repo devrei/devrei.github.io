@@ -237,9 +237,9 @@ h1 {
   height: 100%;
   min-height: 10rem;
   border-right: 1px solid var(--line);
-  background: #e9ecef;
-  object-fit: cover;
-  object-position: center top;
+  background: #f1f2f4;
+  object-fit: contain;
+  object-position: center;
 }
 
 .ai-index-copy {
@@ -486,7 +486,7 @@ footer p {
   }
 
   .ai-index-grid a {
-    grid-template-columns: 5.5rem minmax(0, 1fr);
+    grid-template-columns: 6.5rem minmax(0, 1fr);
     min-height: 0;
   }
 
