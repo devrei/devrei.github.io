@@ -216,13 +216,10 @@ h1 {
 }
 
 .ai-index-grid a {
-  display: flex;
-  min-height: 14rem;
-  padding: clamp(1.25rem, 3vw, 2rem);
+  display: block;
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   background: var(--panel);
-  flex-direction: column;
   text-decoration: none;
   transition: background 160ms ease, transform 160ms ease;
 }
@@ -233,7 +230,25 @@ h1 {
   transform: translateY(-0.2rem);
 }
 
-.ai-index-grid span {
+.ai-index-thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-bottom: 1px solid var(--line);
+  background: #e9ecef;
+  object-fit: cover;
+  object-position: top;
+}
+
+.ai-index-copy {
+  display: flex;
+  min-height: 13rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  flex-direction: column;
+}
+
+.ai-index-grid .ai-index-number {
   margin-bottom: auto;
   color: var(--accent-dark);
   font-size: 0.78rem;
@@ -469,6 +484,10 @@ footer p {
   }
 
   .ai-index-grid a {
+    min-height: 0;
+  }
+
+  .ai-index-copy {
     min-height: 12rem;
   }
 
