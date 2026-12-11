@@ -30,21 +30,51 @@
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
         <p class="eyebrow">Selected portfolio</p>
-        <h1 id="hero-title">Complex systems,<br>made inspectable.</h1>
+        <h1 id="hero-title">AI systems,<br>made inspectable.</h1>
         <p class="hero-copy">
-          I build data-rich web experiences and browser-based AI tools that
-          keep their evidence visible—from interactive maps to checked agent
-          workflows.
+          I build agents, evaluations and data-rich web experiences that keep
+          their evidence visible—from multimodal benchmarks and MCP tools to
+          checked, browser-based AI workflows.
         </p>
+      </section>
+
+      <section class="ai-index" aria-labelledby="ai-index-title">
+        <div class="section-heading ai-index-heading">
+          <p class="eyebrow">AI systems at a glance</p>
+          <h2 id="ai-index-title">Four products. Four distinct AI patterns.</h2>
+          <p>Each project gives the model a different job—and keeps deterministic code in charge of the facts.</p>
+        </div>
+        <div class="ai-index-grid">
+          <a href="#hwatu">
+            <span>01 · Hwatu Arena</span>
+            <strong>Multi-agent orchestration</strong>
+            <small>Seven roles, checked tool calls, MCP gameplay and replay-based evaluation.</small>
+          </a>
+          <a href="#memory">
+            <span>02 · Memory Arena</span>
+            <strong>Multimodal evaluation</strong>
+            <small>Roboflow Workflow Evals, MCP players and vision, memory and strategy failure analysis.</small>
+          </a>
+          <a href="#ring">
+            <span>03 · Ring of Fire</span>
+            <strong>Guarded data agent</strong>
+            <small>Browser-only tool calling grounded in checked USGS and NOAA queries.</small>
+          </a>
+          <a href="#appliance">
+            <span>04 · Appliance Usage</span>
+            <strong>Grounded agents and MCP</strong>
+            <small>Seven transparent data tools for hosted models, local Ollama and MCP clients.</small>
+          </a>
+        </div>
       </section>
 
       <section class="work" id="work" aria-labelledby="work-title">
         <div class="section-heading work-heading">
           <p class="eyebrow">Selected work</p>
-          <h2 id="work-title">Agents first. Evidence throughout.</h2>
+          <h2 id="work-title">The products behind the patterns.</h2>
         </div>
 
-        <article class="project-entry" aria-labelledby="hwatu-title">
+        <article class="project-entry" id="hwatu" aria-labelledby="hwatu-title">
           <div class="project-heading">
             <div>
               <p class="eyebrow">Lead project · AI agents</p>
@@ -74,7 +104,18 @@
                 bilingual commentary and forecasts; recorded games expose
                 every decision, correction and tool call in a replay viewer.
               </p>
-              <ul class="tags" aria-label="Technologies">
+              <aside class="ai-callout" aria-label="Hwatu Arena AI engineering">
+                <p class="ai-callout-label">AI engineering</p>
+                <p>
+                  Multi-agent orchestration, function calling and MCP sit behind
+                  a deterministic Go referee. Tools reveal only what each player
+                  may know, while replay verification and scored forecasts make
+                  agent behavior inspectable and measurable.
+                </p>
+              </aside>
+              <ul class="tags" aria-label="Technologies and AI capabilities">
+                <li>Multi-agent</li>
+                <li>Tool calling</li>
                 <li>Go</li>
                 <li>Next.js</li>
                 <li>Ollama</li>
@@ -85,7 +126,7 @@
           </div>
         </article>
 
-        <article class="project-entry" aria-labelledby="memory-title">
+        <article class="project-entry" id="memory" aria-labelledby="memory-title">
           <div class="project-heading">
             <div>
               <p class="eyebrow">AI evaluation · Vision agents</p>
@@ -115,7 +156,18 @@
                 vision descriptions, producing deterministic replays that
                 separate perception, memory and strategy failures.
               </p>
-              <ul class="tags" aria-label="Technologies">
+              <aside class="ai-callout" aria-label="Memory Arena AI engineering">
+                <p class="ai-callout-label">AI engineering</p>
+                <p>
+                  Roboflow Workflow Evals compare Florence-2 captions with CLIP
+                  embeddings on 22 known card pairs. Full games then attribute
+                  wasted turns to vision, memory or strategy, while checked MCP
+                  tools let external agents play without seeing the answer key.
+                </p>
+              </aside>
+              <ul class="tags" aria-label="Technologies and AI capabilities">
+                <li>Roboflow Evals</li>
+                <li>Failure analysis</li>
                 <li>Go</li>
                 <li>React Router</li>
                 <li>Vision models</li>
@@ -126,7 +178,7 @@
           </div>
         </article>
 
-        <article class="project-entry" aria-labelledby="ring-title">
+        <article class="project-entry" id="ring" aria-labelledby="ring-title">
           <div class="project-heading">
             <div>
               <p class="eyebrow">Data product · Browser AI</p>
@@ -156,7 +208,18 @@
                 charts, open country views, export results, and optionally ask
                 a browser-only AI agent questions about the data.
               </p>
-              <ul class="tags" aria-label="Technologies">
+              <aside class="ai-callout" aria-label="Ring of Fire AI engineering">
+                <p class="ai-callout-label">AI engineering</p>
+                <p>
+                  The agent can count events, find the strongest earthquakes,
+                  inspect NOAA impact data and update the active view through
+                  four constrained tools. Arguments are checked, calculations
+                  stay in DuckDB-WASM and the model never writes arbitrary SQL.
+                </p>
+              </aside>
+              <ul class="tags" aria-label="Technologies and AI capabilities">
+                <li>Tool calling</li>
+                <li>Guardrails</li>
                 <li>Next.js</li>
                 <li>TypeScript</li>
                 <li>DuckDB-WASM</li>
@@ -167,7 +230,7 @@
           </div>
         </article>
 
-        <article class="project-entry" aria-labelledby="appliance-title">
+        <article class="project-entry" id="appliance" aria-labelledby="appliance-title">
           <div class="project-heading">
             <div>
               <p class="eyebrow">Applied analytics · Browser AI</p>
@@ -197,7 +260,18 @@
                 costs, comparisons and day replays, then optionally ask a
                 browser AI or MCP client questions grounded in the same data.
               </p>
-              <ul class="tags" aria-label="Technologies">
+              <aside class="ai-callout" aria-label="Appliance Usage AI engineering">
+                <p class="ai-callout-label">AI engineering</p>
+                <p>
+                  A browser agent and local MCP server expose seven validated
+                  tools over real measurements. Anthropic, OpenAI, OpenRouter
+                  and Ollama can use the same grounded data, and every lookup is
+                  shown so a person can inspect how an answer was produced.
+                </p>
+              </aside>
+              <ul class="tags" aria-label="Technologies and AI capabilities">
+                <li>Grounded agents</li>
+                <li>Local models</li>
                 <li>Python</li>
                 <li>JavaScript</li>
                 <li>Browser AI</li>
