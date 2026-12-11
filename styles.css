@@ -233,17 +233,16 @@ h1 {
 .ai-index-thumb {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
+  height: 8rem;
   border-bottom: 1px solid var(--line);
   background: #e9ecef;
   object-fit: cover;
-  object-position: top;
+  object-position: center top;
 }
 
 .ai-index-copy {
   display: flex;
-  min-height: 13rem;
+  min-height: 11rem;
   padding: clamp(1.25rem, 3vw, 2rem);
   flex-direction: column;
 }
@@ -488,7 +487,11 @@ footer p {
   }
 
   .ai-index-copy {
-    min-height: 12rem;
+    min-height: 10rem;
+  }
+
+  .ai-index-thumb {
+    height: 6.5rem;
   }
 
   .project-heading {
