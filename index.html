@@ -229,18 +229,23 @@
               <p>
                 A library that reads every number in an AI answer and traces it
                 back to the tool results the model was given. Each number is
-                marked found, derived, near or not found, and the playground
-                draws a line from each one to the value it came from.
+                marked found, derived, near or not found, with how sure the
+                match is, and the playground draws a line from each one to the
+                value it came from.
               </p>
               <aside class="ai-callout" aria-label="numcheck AI engineering">
                 <p class="ai-callout-label">AI engineering</p>
                 <p>
                   A deterministic alternative to LLM-as-judge groundedness
                   scoring: the same answer always gets the same marks, with an
-                  explanation for each. It handles rounding, unit conversions,
-                  derived values such as 1.43 kWh × 33p, and numbers written in
-                  many languages and scripts. The Go and TypeScript versions pass
-                  one shared set of test cases.
+                  explanation and a confidence for each. Not every number is a
+                  quantity, so it tells a price from an order code from a date,
+                  and compares each only in ways that fit: codes as codes, dates
+                  and times through ISO 8601. It handles rounding, unit
+                  conversions, derived values such as 1.43 kWh × 33p, and
+                  numbers and dates in 44 languages, from Tagalog to Thai.
+                  The Go and TypeScript versions pass one shared set of test
+                  cases.
                 </p>
               </aside>
               <ul class="tags" aria-label="Technologies and AI capabilities">
