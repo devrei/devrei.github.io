@@ -53,7 +53,7 @@
       <section class="ai-index" aria-labelledby="ai-index-title">
         <div class="section-heading ai-index-heading">
           <p class="eyebrow">AI systems at a glance</p>
-          <h2 id="ai-index-title">Four products. Four distinct AI patterns.</h2>
+          <h2 id="ai-index-title">Five products. Five distinct AI patterns.</h2>
           <p>Each project gives the model a different job—and keeps deterministic code in charge of the facts.</p>
         </div>
         <div class="ai-index-grid">
@@ -73,10 +73,18 @@
               <small>Roboflow Workflow Evals, MCP players and vision, memory and strategy failure analysis.</small>
             </div>
           </a>
+          <a href="#numcheck">
+            <img class="ai-index-thumb" src="/assets/numcheck.png" alt="" width="1440" height="1000" loading="lazy">
+            <div class="ai-index-copy">
+              <span class="ai-index-number">03 · numcheck</span>
+              <strong>Answer checking without an AI judge</strong>
+              <small>Every number in an answer traced to the tool results, in Go and TypeScript.</small>
+            </div>
+          </a>
           <a href="#ring">
             <img class="ai-index-thumb" src="/assets/ring-of-fire.png" alt="" width="1440" height="1000" loading="lazy">
             <div class="ai-index-copy">
-              <span class="ai-index-number">03 · Ring of Fire</span>
+              <span class="ai-index-number">04 · Ring of Fire</span>
               <strong>Guarded data agent</strong>
               <small>Browser-only tool calling grounded in checked USGS and NOAA queries.</small>
             </div>
@@ -84,7 +92,7 @@
           <a href="#appliance">
             <img class="ai-index-thumb" src="/assets/appliance-usage.png" alt="" width="1400" height="1000" loading="lazy">
             <div class="ai-index-copy">
-              <span class="ai-index-number">04 · Appliance Usage</span>
+              <span class="ai-index-number">05 · Appliance Usage</span>
               <strong>Grounded agents and MCP</strong>
               <small>Seven transparent data tools for hosted models, local Ollama and MCP clients.</small>
             </div>
@@ -197,6 +205,59 @@
                 alt="Memory Arena evaluation showing a vision agent matching dog cards on a numbered board"
                 width="1200"
                 height="630"
+              >
+            </a>
+          </div>
+        </article>
+
+        <article class="project-entry" id="numcheck" aria-labelledby="numcheck-title">
+          <div class="project-heading">
+            <div>
+              <p class="eyebrow">Open-source library · AI evaluation</p>
+              <h3 id="numcheck-title">numcheck</h3>
+            </div>
+            <div class="entry-links" aria-label="numcheck links">
+              <a class="primary-link" href="https://devrei.github.io/numcheck/">Playground</a>
+              <a class="secondary-link" href="https://github.com/devrei/numcheck">GitHub repository</a>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-copy">
+              <p class="project-type">Groundedness check · Go and TypeScript</p>
+              <h4>Did that number come from the tool, or from the model?</h4>
+              <p>
+                A library that reads every number in an AI answer and traces it
+                back to the tool results the model was given. Each number is
+                marked found, derived, near or not found, and the playground
+                draws a line from each one to the value it came from.
+              </p>
+              <aside class="ai-callout" aria-label="numcheck AI engineering">
+                <p class="ai-callout-label">AI engineering</p>
+                <p>
+                  A deterministic alternative to LLM-as-judge groundedness
+                  scoring: the same answer always gets the same marks, with an
+                  explanation for each. It handles rounding, unit conversions,
+                  derived values such as 1.43 kWh × 33p, and numbers written in
+                  many languages and scripts. The Go and TypeScript versions pass
+                  one shared set of test cases.
+                </p>
+              </aside>
+              <ul class="tags" aria-label="Technologies and AI capabilities">
+                <li>Evaluation</li>
+                <li>Groundedness</li>
+                <li>Go</li>
+                <li>TypeScript</li>
+                <li>Multilingual</li>
+                <li>Open source</li>
+              </ul>
+            </div>
+            <a class="project-image-link" href="https://devrei.github.io/numcheck/" aria-label="Open the numcheck playground">
+              <img
+                src="/assets/numcheck.png"
+                alt="numcheck playground tracing a number in an AI answer to the matching value in a tool result"
+                width="1440"
+                height="1000"
               >
             </a>
           </div>
