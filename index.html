@@ -37,34 +37,30 @@
             their evidence visible—from multimodal benchmarks and MCP tools to
             checked, browser-based AI workflows.
           </p>
-          <dl class="stack" aria-label="Technologies used across these projects">
+          <dl class="stack" aria-label="Core capabilities used across these projects">
             <div>
-              <dt>Languages</dt>
-              <dd><span>Go</span> · <span>TypeScript</span> · <span>Python</span> · <span>JavaScript</span> · <span>HTML</span> · <span>CSS</span></dd>
+              <dt>Build with</dt>
+              <dd><span>Go</span><span>TypeScript</span><span>Python</span></dd>
             </div>
             <div>
-              <dt>AI</dt>
-              <dd><span>Agents</span> · <span>MCP</span> · <span>Tool calling</span> · <span>Evaluation &amp; benchmarks</span> · <span>Vision models</span> · <span>Ollama</span> · <span>Human-in-the-loop</span></dd>
+              <dt>AI systems</dt>
+              <dd><span>Agents</span><span>MCP</span><span>Evaluation</span><span>Vision</span></dd>
             </div>
             <div>
-              <dt>Web &amp; data</dt>
-              <dd><span>Next.js</span> · <span>React Router</span> · <span>HTMX</span> · <span>templ</span> · <span>WebAssembly</span> · <span>DuckDB-WASM</span> · <span>SQLite</span> · <span>MapLibre</span></dd>
-            </div>
-            <div>
-              <dt>Tools</dt>
-              <dd><span>Roboflow</span> · <span>Render</span> · <span>Copilot</span></dd>
+              <dt>Ship on</dt>
+              <dd><span>React</span><span>HTMX</span><span>WebAssembly</span><span>DuckDB</span></dd>
             </div>
           </dl>
         </div>
         <figure class="hero-visual">
           <img
-            src="/assets/hwatu-ai.png"
-            alt="Hwatu Arena replay showing AI agents playing Go-Stop with visible commentary and predictions"
+            src="/assets/numcheck.png"
+            alt="numcheck tracing each number in an AI answer back to tool results and flagging a miscalculation"
             width="1440"
             height="1000"
             fetchpriority="high"
           >
-          <figcaption><strong>Hwatu Arena</strong> · Agents, decisions and evidence in one replay.</figcaption>
+          <figcaption><strong>numcheck</strong> · Every number traced back to its source—without an AI judge.</figcaption>
         </figure>
       </section>
 
@@ -75,10 +71,18 @@
           <p>Each project gives the model a different job—and keeps deterministic code in charge of the facts.</p>
         </div>
         <div class="ai-index-grid">
-          <a href="#hwatu">
-            <img class="ai-index-thumb" src="/assets/hwatu-ai.png" alt="" width="1440" height="1000">
+          <a href="#numcheck">
+            <img class="ai-index-thumb" src="/assets/numcheck.png" alt="" width="1440" height="1000">
             <div class="ai-index-copy">
-              <span class="ai-index-number">01 · Hwatu Arena</span>
+              <span class="ai-index-number">01 · numcheck</span>
+              <strong>Answer checking without an AI judge</strong>
+              <small>Every number in an answer traced to the tool results, in Go and TypeScript.</small>
+            </div>
+          </a>
+          <a href="#hwatu">
+            <img class="ai-index-thumb" src="/assets/hwatu-ai.png" alt="" width="1440" height="1000" loading="lazy">
+            <div class="ai-index-copy">
+              <span class="ai-index-number">02 · Hwatu Arena</span>
               <strong>Multi-agent orchestration</strong>
               <small>Seven roles, checked tool calls, MCP gameplay and replay-based evaluation.</small>
             </div>
@@ -86,17 +90,9 @@
           <a href="#memory">
             <img class="ai-index-thumb" src="/assets/memory-arena.png" alt="" width="1200" height="630" loading="lazy">
             <div class="ai-index-copy">
-              <span class="ai-index-number">02 · Memory Arena</span>
+              <span class="ai-index-number">03 · Memory Arena</span>
               <strong>Multimodal evaluation</strong>
               <small>Roboflow Workflow Evals, MCP players and vision, memory and strategy failure analysis.</small>
-            </div>
-          </a>
-          <a href="#numcheck">
-            <img class="ai-index-thumb" src="/assets/numcheck.png" alt="" width="1440" height="1000" loading="lazy">
-            <div class="ai-index-copy">
-              <span class="ai-index-number">03 · numcheck</span>
-              <strong>Answer checking without an AI judge</strong>
-              <small>Every number in an answer traced to the tool results, in Go and TypeScript.</small>
             </div>
           </a>
           <a href="#northstar">
@@ -140,10 +136,68 @@
           <h2 id="work-title">The products behind the patterns.</h2>
         </div>
 
+        <article class="project-entry" id="numcheck" aria-labelledby="numcheck-title">
+          <div class="project-heading">
+            <div>
+              <p class="eyebrow">Lead project · Open-source AI evaluation</p>
+              <h3 id="numcheck-title">numcheck</h3>
+            </div>
+            <div class="entry-links" aria-label="numcheck links">
+              <a class="primary-link" href="https://devrei.github.io/numcheck/">Playground</a>
+              <a class="secondary-link" href="https://github.com/devrei/numcheck">GitHub repository</a>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-copy">
+              <p class="project-type">Groundedness check · Go and TypeScript</p>
+              <h4>Did that number come from the tool, or from the model?</h4>
+              <p>
+                A library that reads every number in an AI answer and traces it
+                back to the tool results the model was given. Each number is
+                marked found, derived, near or not found, with how sure the
+                match is, and the playground draws a line from each one to the
+                value it came from.
+              </p>
+              <aside class="ai-callout" aria-label="numcheck AI engineering">
+                <p class="ai-callout-label">AI engineering</p>
+                <p>
+                  A deterministic alternative to LLM-as-judge groundedness
+                  scoring: the same answer always gets the same marks, with an
+                  explanation and a confidence for each. Not every number is a
+                  quantity, so it tells a price from an order code from a date,
+                  and compares each only in ways that fit: codes as codes, dates
+                  and times through ISO 8601. It handles rounding, unit
+                  conversions, derived values such as 1.43 kWh × 33p, and
+                  numbers and dates in 44 languages, from Tagalog to Thai.
+                  The Go and TypeScript versions pass one shared set of test
+                  cases.
+                </p>
+              </aside>
+              <ul class="tags" aria-label="Technologies and AI capabilities">
+                <li>Evaluation</li>
+                <li>Groundedness</li>
+                <li>Go</li>
+                <li>TypeScript</li>
+                <li>Multilingual</li>
+                <li>Open source</li>
+              </ul>
+            </div>
+            <a class="project-image-link" href="https://devrei.github.io/numcheck/" aria-label="Open the numcheck playground">
+              <img
+                src="/assets/numcheck.png"
+                alt="numcheck playground marking each number in an AI answer, with a sum the answer gets wrong: $171 × 2 = $402"
+                width="1440"
+                height="1000"
+              >
+            </a>
+          </div>
+        </article>
+
         <article class="project-entry" id="hwatu" aria-labelledby="hwatu-title">
           <div class="project-heading">
             <div>
-              <p class="eyebrow">Lead project · AI agents</p>
+              <p class="eyebrow">Multi-agent system · Evaluation</p>
               <h3 id="hwatu-title">Hwatu Arena</h3>
             </div>
             <div class="entry-links" aria-label="Hwatu Arena links">
@@ -239,64 +293,6 @@
                 alt="Memory Arena evaluation showing a vision agent matching dog cards on a numbered board"
                 width="1200"
                 height="630"
-              >
-            </a>
-          </div>
-        </article>
-
-        <article class="project-entry" id="numcheck" aria-labelledby="numcheck-title">
-          <div class="project-heading">
-            <div>
-              <p class="eyebrow">Open-source library · AI evaluation</p>
-              <h3 id="numcheck-title">numcheck</h3>
-            </div>
-            <div class="entry-links" aria-label="numcheck links">
-              <a class="primary-link" href="https://devrei.github.io/numcheck/">Playground</a>
-              <a class="secondary-link" href="https://github.com/devrei/numcheck">GitHub repository</a>
-            </div>
-          </div>
-
-          <div class="project-card">
-            <div class="project-copy">
-              <p class="project-type">Groundedness check · Go and TypeScript</p>
-              <h4>Did that number come from the tool, or from the model?</h4>
-              <p>
-                A library that reads every number in an AI answer and traces it
-                back to the tool results the model was given. Each number is
-                marked found, derived, near or not found, with how sure the
-                match is, and the playground draws a line from each one to the
-                value it came from.
-              </p>
-              <aside class="ai-callout" aria-label="numcheck AI engineering">
-                <p class="ai-callout-label">AI engineering</p>
-                <p>
-                  A deterministic alternative to LLM-as-judge groundedness
-                  scoring: the same answer always gets the same marks, with an
-                  explanation and a confidence for each. Not every number is a
-                  quantity, so it tells a price from an order code from a date,
-                  and compares each only in ways that fit: codes as codes, dates
-                  and times through ISO 8601. It handles rounding, unit
-                  conversions, derived values such as 1.43 kWh × 33p, and
-                  numbers and dates in 44 languages, from Tagalog to Thai.
-                  The Go and TypeScript versions pass one shared set of test
-                  cases.
-                </p>
-              </aside>
-              <ul class="tags" aria-label="Technologies and AI capabilities">
-                <li>Evaluation</li>
-                <li>Groundedness</li>
-                <li>Go</li>
-                <li>TypeScript</li>
-                <li>Multilingual</li>
-                <li>Open source</li>
-              </ul>
-            </div>
-            <a class="project-image-link" href="https://devrei.github.io/numcheck/" aria-label="Open the numcheck playground">
-              <img
-                src="/assets/numcheck.png"
-                alt="numcheck playground marking each number in an AI answer, with a sum the answer gets wrong: $171 × 2 = $402"
-                width="1440"
-                height="1000"
               >
             </a>
           </div>
