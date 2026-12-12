@@ -213,6 +213,8 @@ h1 {
 }
 
 .hero-slide {
+  display: grid;
+  place-items: center;
   grid-area: 1 / 1;
   min-width: 0;
   opacity: 0;
@@ -226,12 +228,23 @@ h1 {
   transition-delay: 0s;
 }
 
+.hero-slide:nth-child(1) {
+  background: #f7f7f5;
+}
+
+.hero-slide:nth-child(2) {
+  background: #f4f0e8;
+}
+
+.hero-slide:nth-child(3) {
+  background: #0c0c0d;
+}
+
 .hero-slide img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: top center;
+  object-fit: contain;
 }
 
 .hero-visual figcaption {
