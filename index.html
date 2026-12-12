@@ -12,6 +12,7 @@
     <title>Devrei — Selected work</title>
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/styles.css">
+    <script src="/script.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -52,15 +53,74 @@
             </div>
           </dl>
         </div>
-        <figure class="hero-visual">
-          <img
-            src="/assets/numcheck.png"
-            alt="numcheck tracing each number in an AI answer back to tool results and flagging a miscalculation"
-            width="1440"
-            height="1000"
-            fetchpriority="high"
-          >
-          <figcaption><strong>numcheck</strong> · Every number traced back to its source—without an AI judge.</figcaption>
+        <figure class="hero-visual hero-carousel" data-carousel aria-label="Featured projects">
+          <div class="hero-slides">
+            <a
+              class="hero-slide is-active"
+              href="https://devrei.github.io/numcheck/"
+              data-title="numcheck"
+              data-caption="Every number traced back to its source—without an AI judge."
+              aria-label="Open the numcheck playground"
+            >
+              <img
+                src="/assets/numcheck.png"
+                alt="numcheck tracing each number in an AI answer back to tool results and flagging a miscalculation"
+                width="1440"
+                height="1000"
+                fetchpriority="high"
+              >
+            </a>
+            <a
+              class="hero-slide"
+              href="https://github.com/devrei/it-support-workflow"
+              data-title="Northstar Service Desk"
+              data-caption="Grounded assistance with bounded tools and human-approved actions."
+              aria-label="Open the Northstar Service Desk GitHub repository"
+              aria-hidden="true"
+              tabindex="-1"
+            >
+              <img
+                src="/assets/northstar-service-desk.webp"
+                alt="Northstar Service Desk showing a professional support workflow with AI assistance and approval controls"
+                width="1500"
+                height="878"
+                loading="lazy"
+              >
+            </a>
+            <a
+              class="hero-slide"
+              href="https://devrei.github.io/hwatu-ai/en/"
+              data-title="Hwatu Arena"
+              data-caption="Seven agent roles, checked decisions and replay-based evaluation."
+              aria-label="Open the Hwatu Arena live demo"
+              aria-hidden="true"
+              tabindex="-1"
+            >
+              <img
+                src="/assets/hwatu-ai.png"
+                alt="Hwatu Arena replay showing AI agents playing Go-Stop with visible commentary and predictions"
+                width="1440"
+                height="1000"
+                loading="lazy"
+              >
+            </a>
+          </div>
+          <figcaption>
+            <p class="hero-caption" aria-live="off" aria-atomic="true">
+              <strong>numcheck</strong>
+              <span>Every number traced back to its source—without an AI judge.</span>
+            </p>
+            <div class="carousel-controls">
+              <button class="carousel-arrow" type="button" data-carousel-prev aria-label="Show previous project">←</button>
+              <div class="carousel-tabs" aria-label="Choose a featured project">
+                <button type="button" data-slide-to="0" aria-label="Show numcheck" aria-current="true">01</button>
+                <button type="button" data-slide-to="1" aria-label="Show Northstar Service Desk">02</button>
+                <button type="button" data-slide-to="2" aria-label="Show Hwatu Arena">03</button>
+              </div>
+              <button class="carousel-arrow" type="button" data-carousel-next aria-label="Show next project">→</button>
+              <button class="carousel-toggle" type="button" data-carousel-toggle aria-label="Pause automatic slides">Pause</button>
+            </div>
+          </figcaption>
         </figure>
       </section>
 
