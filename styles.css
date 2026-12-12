@@ -205,21 +205,108 @@ h1 {
   box-shadow: 0 1.5rem 4rem rgb(25 25 25 / 10%);
 }
 
-.hero-visual img {
+.hero-slides {
+  display: grid;
+  aspect-ratio: 1.44;
+  overflow: hidden;
+  background: #eef0f2;
+}
+
+.hero-slide {
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 400ms ease, visibility 0s linear 400ms;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.hero-slide img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
 }
 
 .hero-visual figcaption {
-  padding: 0.85rem 1rem;
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem 1rem;
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.82rem;
 }
 
-.hero-visual figcaption strong {
+.hero-caption {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.hero-caption strong {
+  flex: 0 0 auto;
   color: var(--text);
+}
+
+.hero-caption strong::after {
+  content: " ·";
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.carousel-controls,
+.carousel-tabs {
+  display: flex;
+  align-items: center;
+}
+
+.carousel-controls {
+  gap: 0.4rem;
+}
+
+.carousel-tabs {
+  gap: 0.3rem;
+}
+
+.carousel-controls button {
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.carousel-controls button:hover {
+  border-color: #c9cdd2;
+  color: var(--text);
+}
+
+.carousel-controls button:focus-visible {
+  outline: 3px solid rgb(244 114 48 / 35%);
+  outline-offset: 2px;
+}
+
+.carousel-tabs button[aria-current="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #241007;
+}
+
+.carousel-toggle {
+  margin-left: auto;
 }
 
 .ai-index,
