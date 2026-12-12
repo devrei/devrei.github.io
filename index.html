@@ -53,7 +53,7 @@
       <section class="ai-index" aria-labelledby="ai-index-title">
         <div class="section-heading ai-index-heading">
           <p class="eyebrow">AI systems at a glance</p>
-          <h2 id="ai-index-title">Six products. Six distinct AI patterns.</h2>
+          <h2 id="ai-index-title">Seven products. Seven distinct AI patterns.</h2>
           <p>Each project gives the model a different job—and keeps deterministic code in charge of the facts.</p>
         </div>
         <div class="ai-index-grid">
@@ -89,10 +89,18 @@
               <small>Grounded assistance, bounded tools and approval-gated actions in a real service workflow.</small>
             </div>
           </a>
+          <a href="#hangul">
+            <img class="ai-index-thumb" src="/assets/hangul.png" alt="" width="1440" height="1000" loading="lazy">
+            <div class="ai-index-copy">
+              <span class="ai-index-number">05 · Hangul</span>
+              <strong>A benchmark that finds a blind spot</strong>
+              <small>Code-graded runs: 66% on everyday Korean blocks, 6% on rare ones, and a quiz to beat the model.</small>
+            </div>
+          </a>
           <a href="#ring">
             <img class="ai-index-thumb" src="/assets/ring-of-fire.png" alt="" width="1440" height="1000" loading="lazy">
             <div class="ai-index-copy">
-              <span class="ai-index-number">05 · Ring of Fire</span>
+              <span class="ai-index-number">06 · Ring of Fire</span>
               <strong>Guarded data agent</strong>
               <small>Browser-only tool calling grounded in checked USGS and NOAA queries.</small>
             </div>
@@ -100,7 +108,7 @@
           <a href="#appliance">
             <img class="ai-index-thumb" src="/assets/appliance-usage.png" alt="" width="1400" height="1000" loading="lazy">
             <div class="ai-index-copy">
-              <span class="ai-index-number">06 · Appliance Usage</span>
+              <span class="ai-index-number">07 · Appliance Usage</span>
               <strong>Grounded agents and MCP</strong>
               <small>Seven transparent data tools for hosted models, local Ollama and MCP clients.</small>
             </div>
@@ -324,6 +332,66 @@
                 alt="Northstar Service Desk agent workspace with a ticket queue, selected request, proposed action and ticket details"
                 width="1500"
                 height="878"
+                loading="lazy"
+              >
+            </a>
+          </div>
+        </article>
+
+        <article class="project-entry" id="hangul" aria-labelledby="hangul-title">
+          <div class="project-heading">
+            <div>
+              <p class="eyebrow">Learning site · AI benchmark</p>
+              <h3 id="hangul-title">Hangul</h3>
+            </div>
+            <div class="entry-links" aria-label="Hangul links">
+              <a class="primary-link" href="https://devrei.github.io/hangul/ai/">AI results</a>
+              <a class="secondary-link" href="https://devrei.github.io/hangul/">Live site</a>
+              <a class="secondary-link" href="https://github.com/devrei/hangul">GitHub repository</a>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-copy">
+              <p class="project-type">Korean letters · Five languages</p>
+              <h4>Can AI spell Korean? Words, mostly. Letters, barely.</h4>
+              <p>
+                A site that teaches Hangul by showing how letters stack into
+                syllable blocks, with lessons in five languages and a builder
+                that snaps letters into place. Its AI page tests a language
+                model on the same letters, and visitors can take the same test
+                and compare. The front end is plain modern CSS: cascade layers,
+                scoped styles, container queries and view transitions.
+              </p>
+              <aside class="ai-callout" aria-label="Hangul AI engineering">
+                <p class="ai-callout-label">AI engineering</p>
+                <p>
+                  An open model, gpt-oss:20b run locally, answered 180 letter
+                  questions and 44 spelling questions, each spelling answer
+                  sourced from the National Institute of Korean Language. Code
+                  grades every answer against a fixed key, with no AI judge. It
+                  spelled 77% of everyday words right but only 39% of letter
+                  questions: 66% on blocks from common words, 6% on rare blocks
+                  built by the same rule. Every figure is counted from the
+                  recorded runs when the site is built. One model so far: a
+                  first result, not a verdict.
+                </p>
+              </aside>
+              <ul class="tags" aria-label="Technologies and AI capabilities">
+                <li>Evaluation</li>
+                <li>Benchmark</li>
+                <li>Local models</li>
+                <li>Next.js</li>
+                <li>Modern CSS</li>
+                <li>Five languages</li>
+              </ul>
+            </div>
+            <a class="project-image-link" href="https://devrei.github.io/hangul/ai/" aria-label="Open the Hangul AI results page">
+              <img
+                src="/assets/hangul.png"
+                alt="Hangul AI results page: Can AI spell Korean? 77% on everyday spelling, 39% on letters inside blocks, 6% on letters of rare blocks"
+                width="1440"
+                height="1000"
                 loading="lazy"
               >
             </a>
