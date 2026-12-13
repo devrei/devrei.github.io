@@ -489,8 +489,17 @@ h1 {
 }
 
 .project-copy {
-  max-width: 52rem;
   padding: clamp(1.5rem, 5vw, 3.5rem);
+}
+
+.project-type {
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid #b8dcc4;
+  border-radius: 0.5rem;
+  background: #eaf6ed;
+  color: #195b36;
 }
 
 .project-copy h4 {
@@ -508,13 +517,13 @@ h1 {
 .ai-callout {
   margin-top: 2rem;
   padding: 1.35rem 1.5rem;
-  border-left: 4px solid var(--accent);
-  background: #fff8f4;
+  border-left: 4px solid #5f9270;
+  background: #f0f8f2;
 }
 
 .ai-callout .ai-callout-label {
   margin-bottom: 0.45rem;
-  color: var(--accent-dark);
+  color: #195b36;
   font-size: 0.75rem;
   font-weight: 850;
   letter-spacing: 0.1em;
@@ -613,6 +622,32 @@ footer {
 
 footer p {
   margin: 0;
+}
+
+@media (min-width: 60rem) {
+  .project-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    grid-template-rows: min-content min-content 1fr auto;
+    column-gap: clamp(2rem, 4vw, 4rem);
+  }
+
+  .project-copy > .project-type,
+  .project-copy > h4,
+  .project-copy > p:not(.project-type) {
+    grid-column: 1;
+  }
+
+  .project-copy > .ai-callout {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    align-self: start;
+    margin-top: 0;
+  }
+
+  .project-copy > .tags {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 46rem) {
