@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://devrei.github.io/sitemap.xml
+Sitemap: https://devrei.github.io/numcheck/sitemap.xml
+Sitemap: https://devrei.github.io/memory-arena/sitemap.xml
+Sitemap: https://devrei.github.io/hwatu-ai/sitemap.xml
+Sitemap: https://devrei.github.io/hangul/sitemap.xml
+Sitemap: https://devrei.github.io/ring-of-fire/sitemap.xml
+Sitemap: https://devrei.github.io/appliance-usage/sitemap.xml
