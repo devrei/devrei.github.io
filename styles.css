@@ -234,6 +234,7 @@ h1 {
   place-items: center;
   grid-area: 1 / 1;
   min-width: 0;
+  background: var(--slide-bg, #f7f7f5);
   opacity: 0;
   visibility: hidden;
   transition: opacity 400ms ease, visibility 0s linear 400ms;
@@ -243,18 +244,6 @@ h1 {
   opacity: 1;
   visibility: visible;
   transition-delay: 0s;
-}
-
-.hero-slide:nth-child(1) {
-  background: #f7f7f5;
-}
-
-.hero-slide:nth-child(2) {
-  background: #f4f0e8;
-}
-
-.hero-slide:nth-child(3) {
-  background: #0c0c0d;
 }
 
 .hero-slide img {
@@ -302,6 +291,7 @@ h1 {
 }
 
 .carousel-tabs {
+  flex-wrap: wrap;
   gap: 0.3rem;
 }
 
