@@ -110,6 +110,23 @@
             </a>
             <a
               class="hero-slide"
+              href="https://devrei.github.io/hangul/ai/"
+              data-title="Hangul"
+              data-caption="A code-graded benchmark that asks whether AI can spell Korean."
+              aria-label="Open the Hangul AI results page"
+              aria-hidden="true"
+              tabindex="-1"
+            >
+              <img
+                src="/assets/hangul.png"
+                alt="Hangul AI results page: Can AI spell Korean? 77% on everyday spelling, 39% on letters inside blocks, 6% on letters of rare blocks"
+                width="1440"
+                height="1000"
+                loading="lazy"
+              >
+            </a>
+            <a
+              class="hero-slide"
               href="https://github.com/devrei/it-support-workflow"
               data-title="Northstar Service Desk"
               data-caption="Grounded support answers, with actions that wait for a person’s approval."
@@ -123,23 +140,6 @@
                 alt="Northstar Service Desk agent workspace with a ticket queue, selected request, proposed action and ticket details"
                 width="1500"
                 height="878"
-                loading="lazy"
-              >
-            </a>
-            <a
-              class="hero-slide"
-              href="https://devrei.github.io/hangul/ai/"
-              data-title="Hangul"
-              data-caption="A code-graded benchmark that asks whether AI can spell Korean."
-              aria-label="Open the Hangul AI results page"
-              aria-hidden="true"
-              tabindex="-1"
-            >
-              <img
-                src="/assets/hangul.png"
-                alt="Hangul AI results page: Can AI spell Korean? 77% on everyday spelling, 39% on letters inside blocks, 6% on letters of rare blocks"
-                width="1440"
-                height="1000"
                 loading="lazy"
               >
             </a>
@@ -223,8 +223,8 @@
                 <button type="button" data-slide-to="0" aria-label="Show numcheck" aria-current="true">01</button>
                 <button type="button" data-slide-to="1" aria-label="Show Memory Arena">02</button>
                 <button type="button" data-slide-to="2" aria-label="Show Hwatu Arena">03</button>
-                <button type="button" data-slide-to="3" aria-label="Show Northstar Service Desk">04</button>
-                <button type="button" data-slide-to="4" aria-label="Show Hangul">05</button>
+                <button type="button" data-slide-to="3" aria-label="Show Hangul">04</button>
+                <button type="button" data-slide-to="4" aria-label="Show Northstar Service Desk">05</button>
                 <button type="button" data-slide-to="5" aria-label="Show Editorial Planner">06</button>
                 <button type="button" data-slide-to="6" aria-label="Show Ring of Fire">07</button>
                 <button type="button" data-slide-to="7" aria-label="Show Appliance Usage">08</button>
@@ -268,20 +268,20 @@
               <small>Seven roles, checked tool calls, MCP gameplay and replay-based evaluation.</small>
             </div>
           </a>
-          <a href="#northstar">
-            <img class="ai-index-thumb" src="/assets/northstar-service-desk.webp" alt="" width="1500" height="878" loading="lazy">
-            <div class="ai-index-copy">
-              <span class="ai-index-number">04 · Northstar Service Desk</span>
-              <strong>Human-in-the-loop support</strong>
-              <small>Grounded assistance, bounded tools and approval-gated actions in a real service workflow.</small>
-            </div>
-          </a>
           <a href="#hangul">
             <img class="ai-index-thumb" src="/assets/hangul.png" alt="" width="1440" height="1000" loading="lazy">
             <div class="ai-index-copy">
-              <span class="ai-index-number">05 · Hangul</span>
+              <span class="ai-index-number">04 · Hangul</span>
               <strong>A benchmark that finds a blind spot</strong>
               <small>Code-graded runs: 66% on everyday Korean blocks, 6% on rare ones, and a quiz to beat the model.</small>
+            </div>
+          </a>
+          <a href="#northstar">
+            <img class="ai-index-thumb" src="/assets/northstar-service-desk.webp" alt="" width="1500" height="878" loading="lazy">
+            <div class="ai-index-copy">
+              <span class="ai-index-number">05 · Northstar Service Desk</span>
+              <strong>Human-in-the-loop support</strong>
+              <small>Grounded assistance, bounded tools and approval-gated actions in a real service workflow.</small>
             </div>
           </a>
           <a href="#editorial">
@@ -487,60 +487,6 @@
           </div>
         </article>
 
-        <article class="project-entry" id="northstar" aria-labelledby="northstar-title">
-          <div class="project-heading">
-            <div>
-              <p class="eyebrow">Service operations · Human-in-the-loop AI</p>
-              <h3 id="northstar-title">Northstar Service Desk</h3>
-            </div>
-            <div class="entry-links" aria-label="Northstar Service Desk links">
-              <a class="primary-link" href="https://github.com/devrei/it-support-workflow">GitHub repository</a>
-            </div>
-          </div>
-
-          <div class="project-card">
-            <div class="project-copy">
-              <p class="project-type">Support workflow · Human approval</p>
-              <h4>AI can recommend. The workflow stays in control.</h4>
-              <p>
-                A synthetic help desk that turns structured intake into service
-                levels, queues and response targets, then gives agents a real
-                workspace for reviewing evidence, approvals and audit history.
-                Requesters, agents and reviewers each get a purpose-built view.
-              </p>
-              <aside class="ai-callout" aria-label="Northstar Service Desk AI engineering">
-                <p class="ai-callout-label">AI engineering</p>
-                <p>
-                  A browser-only assistant can retrieve cited support guidance
-                  and inspect mock account or device state through three
-                  allowlisted, read-only tools. Go validates every request and
-                  keeps routing, permissions, human approval and audit events
-                  outside the model. Visitor-supplied provider keys never reach
-                  the application server.
-                </p>
-              </aside>
-              <ul class="tags" aria-label="Technologies and AI capabilities">
-                <li>Human-in-the-loop</li>
-                <li>Tool calling</li>
-                <li>Retrieval</li>
-                <li>Go</li>
-                <li>templ</li>
-                <li>HTMX</li>
-                <li>SQLite</li>
-              </ul>
-            </div>
-            <a class="project-image-link" href="https://github.com/devrei/it-support-workflow" aria-label="Open the Northstar Service Desk GitHub repository">
-              <img
-                src="/assets/northstar-service-desk.webp"
-                alt="Northstar Service Desk agent workspace with a ticket queue, selected request, proposed action and ticket details"
-                width="1500"
-                height="878"
-                loading="lazy"
-              >
-            </a>
-          </div>
-        </article>
-
         <article class="project-entry" id="hangul" aria-labelledby="hangul-title">
           <div class="project-heading">
             <div>
@@ -601,6 +547,60 @@
           </div>
         </article>
 
+        <article class="project-entry" id="northstar" aria-labelledby="northstar-title">
+          <div class="project-heading">
+            <div>
+              <p class="eyebrow">Service operations · Human-in-the-loop AI</p>
+              <h3 id="northstar-title">Northstar Service Desk</h3>
+            </div>
+            <div class="entry-links" aria-label="Northstar Service Desk links">
+              <a class="primary-link" href="https://github.com/devrei/it-support-workflow">GitHub repository</a>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-copy">
+              <p class="project-type">Support workflow · Human approval</p>
+              <h4>AI can recommend. The workflow stays in control.</h4>
+              <p>
+                A synthetic help desk that turns structured intake into service
+                levels, queues and response targets, then gives agents a real
+                workspace for reviewing evidence, approvals and audit history.
+                Requesters, agents and reviewers each get a purpose-built view.
+              </p>
+              <aside class="ai-callout" aria-label="Northstar Service Desk AI engineering">
+                <p class="ai-callout-label">AI engineering</p>
+                <p>
+                  A browser-only assistant can retrieve cited support guidance
+                  and inspect mock account or device state through three
+                  allowlisted, read-only tools. Go validates every request and
+                  keeps routing, permissions, human approval and audit events
+                  outside the model. Visitor-supplied provider keys never reach
+                  the application server.
+                </p>
+              </aside>
+              <ul class="tags" aria-label="Technologies and AI capabilities">
+                <li>Human-in-the-loop</li>
+                <li>Tool calling</li>
+                <li>Retrieval</li>
+                <li>Go</li>
+                <li>templ</li>
+                <li>HTMX</li>
+                <li>SQLite</li>
+              </ul>
+            </div>
+            <a class="project-image-link" href="https://github.com/devrei/it-support-workflow" aria-label="Open the Northstar Service Desk GitHub repository">
+              <img
+                src="/assets/northstar-service-desk.webp"
+                alt="Northstar Service Desk agent workspace with a ticket queue, selected request, proposed action and ticket details"
+                width="1500"
+                height="878"
+                loading="lazy"
+              >
+            </a>
+          </div>
+        </article>
+
         <article class="project-entry" id="editorial" aria-labelledby="editorial-title">
           <div class="project-heading">
             <div>
@@ -617,17 +617,19 @@
               <p class="project-type">Local LLM · Human review · Eight languages</p>
               <h4>A local model drafts. An editor decides.</h4>
               <p>
-                A browser workspace for planning articles. Write a short style
-                guide, generate up to 50 drafts with a model running on your own
-                computer, then edit each one, check its search preview and give
-                approved drafts a publishing date. Drafts are stored in the
-                browser, and nothing is published or sent.
+                A browser and macOS desktop workspace for planning articles.
+                Write a short style guide, generate up to 50 drafts with a
+                model running on your own computer, then review and schedule
+                them. Browser drafts stay in IndexedDB; the desktop version
+                uses Markdown files in a folder you choose. Nothing is
+                published or sent.
               </p>
               <aside class="ai-callout" aria-label="Editorial Planner AI engineering">
                 <p class="ai-callout-label">AI engineering</p>
                 <p>
-                  Draft generation and translation previews call Ollama straight
-                  from the browser with a JSON schema for each response. Every
+                  Draft generation and translation previews call local Ollama
+                  using a JSON schema for each response. The browser connects
+                  directly; the desktop app uses a local-only bridge. Every
                   reply is type-checked before it is saved, and a translation
                   must return the same number of blocks as its source. Drafts are
                   generated one at a time and saved as each finishes, so a long
@@ -643,6 +645,8 @@
                 <li>React</li>
                 <li>TypeScript</li>
                 <li>IndexedDB</li>
+                <li>Electron</li>
+                <li>Markdown</li>
               </ul>
             </div>
             <a class="project-image-link" href="https://github.com/devrei/editorial-planner" aria-label="Open the Editorial Planner GitHub repository">
