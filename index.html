@@ -173,10 +173,18 @@
               <small>Code-graded runs: 66% on everyday Korean blocks, 6% on rare ones, and a quiz to beat the model.</small>
             </div>
           </a>
+          <a href="#editorial">
+            <img class="ai-index-thumb" src="/assets/editorial-planner.png" alt="" width="1440" height="1000" loading="lazy">
+            <div class="ai-index-copy">
+              <span class="ai-index-number">06 · Editorial Planner</span>
+              <strong>Schema-checked drafting with a local model</strong>
+              <small>Ollama drafts and translations checked against JSON schemas, then reviewed and scheduled by a person.</small>
+            </div>
+          </a>
           <a href="#ring">
             <img class="ai-index-thumb" src="/assets/ring-of-fire.png" alt="" width="1440" height="1000" loading="lazy">
             <div class="ai-index-copy">
-              <span class="ai-index-number">06 · Ring of Fire</span>
+              <span class="ai-index-number">07 · Ring of Fire</span>
               <strong>Guarded data agent</strong>
               <small>Browser-only tool calling grounded in checked USGS and NOAA queries.</small>
             </div>
@@ -184,17 +192,9 @@
           <a href="#appliance">
             <img class="ai-index-thumb" src="/assets/appliance-usage.png" alt="" width="1400" height="1000" loading="lazy">
             <div class="ai-index-copy">
-              <span class="ai-index-number">07 · Appliance Usage</span>
+              <span class="ai-index-number">08 · Appliance Usage</span>
               <strong>Grounded agents and MCP</strong>
               <small>Seven transparent data tools for hosted models, local Ollama and MCP clients.</small>
-            </div>
-          </a>
-          <a href="#editorial">
-            <img class="ai-index-thumb" src="/assets/editorial-planner.png" alt="" width="1440" height="1000" loading="lazy">
-            <div class="ai-index-copy">
-              <span class="ai-index-number">08 · Editorial Planner</span>
-              <strong>Schema-checked drafting with a local model</strong>
-              <small>Ollama drafts and translations checked against JSON schemas, then reviewed and scheduled by a person.</small>
             </div>
           </a>
         </div>
@@ -482,6 +482,62 @@
           </div>
         </article>
 
+        <article class="project-entry" id="editorial" aria-labelledby="editorial-title">
+          <div class="project-heading">
+            <div>
+              <p class="eyebrow">Editorial workflow · Local models</p>
+              <h3 id="editorial-title">Editorial Planner</h3>
+            </div>
+            <div class="entry-links" aria-label="Editorial Planner links">
+              <a class="primary-link" href="https://github.com/devrei/editorial-planner">GitHub repository</a>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-copy">
+              <p class="project-type">Local LLM · Human review · Eight languages</p>
+              <h4>A local model drafts. An editor decides.</h4>
+              <p>
+                A browser workspace for planning articles. Write a short style
+                guide, generate up to 50 drafts with a model running on your own
+                computer, then edit each one, check its search preview and give
+                approved drafts a publishing date. Drafts are stored in the
+                browser, and nothing is published or sent.
+              </p>
+              <aside class="ai-callout" aria-label="Editorial Planner AI engineering">
+                <p class="ai-callout-label">AI engineering</p>
+                <p>
+                  Draft generation and translation previews call Ollama straight
+                  from the browser with a JSON schema for each response. Every
+                  reply is type-checked before it is saved, and a translation
+                  must return the same number of blocks as its source. Drafts are
+                  generated one at a time and saved as each finishes, so a long
+                  batch can be stopped without losing work. Research notes are
+                  flagged as claims to verify, and the model's scores are labeled
+                  as its own estimates.
+                </p>
+              </aside>
+              <ul class="tags" aria-label="Technologies and AI capabilities">
+                <li>Structured output</li>
+                <li>Local models</li>
+                <li>Ollama</li>
+                <li>React</li>
+                <li>TypeScript</li>
+                <li>IndexedDB</li>
+              </ul>
+            </div>
+            <a class="project-image-link" href="https://github.com/devrei/editorial-planner" aria-label="Open the Editorial Planner GitHub repository">
+              <img
+                src="/assets/editorial-planner.png"
+                alt="Editorial Planner Review drafts screen with a list of generated drafts beside an editable article and its search result preview"
+                width="1440"
+                height="1000"
+                loading="lazy"
+              >
+            </a>
+          </div>
+        </article>
+
         <article class="project-entry" id="ring" aria-labelledby="ring-title">
           <div class="project-heading">
             <div>
@@ -586,61 +642,6 @@
           </div>
         </article>
 
-        <article class="project-entry" id="editorial" aria-labelledby="editorial-title">
-          <div class="project-heading">
-            <div>
-              <p class="eyebrow">Editorial workflow · Local models</p>
-              <h3 id="editorial-title">Editorial Planner</h3>
-            </div>
-            <div class="entry-links" aria-label="Editorial Planner links">
-              <a class="primary-link" href="https://github.com/devrei/editorial-planner">GitHub repository</a>
-            </div>
-          </div>
-
-          <div class="project-card">
-            <div class="project-copy">
-              <p class="project-type">Local LLM · Human review · Eight languages</p>
-              <h4>A local model drafts. An editor decides.</h4>
-              <p>
-                A browser workspace for planning articles. Write a short style
-                guide, generate up to 50 drafts with a model running on your own
-                computer, then edit each one, check its search preview and give
-                approved drafts a publishing date. Drafts are stored in the
-                browser, and nothing is published or sent.
-              </p>
-              <aside class="ai-callout" aria-label="Editorial Planner AI engineering">
-                <p class="ai-callout-label">AI engineering</p>
-                <p>
-                  Draft generation and translation previews call Ollama straight
-                  from the browser with a JSON schema for each response. Every
-                  reply is type-checked before it is saved, and a translation
-                  must return the same number of blocks as its source. Drafts are
-                  generated one at a time and saved as each finishes, so a long
-                  batch can be stopped without losing work. Research notes are
-                  flagged as claims to verify, and the model's scores are labeled
-                  as its own estimates.
-                </p>
-              </aside>
-              <ul class="tags" aria-label="Technologies and AI capabilities">
-                <li>Structured output</li>
-                <li>Local models</li>
-                <li>Ollama</li>
-                <li>React</li>
-                <li>TypeScript</li>
-                <li>IndexedDB</li>
-              </ul>
-            </div>
-            <a class="project-image-link" href="https://github.com/devrei/editorial-planner" aria-label="Open the Editorial Planner GitHub repository">
-              <img
-                src="/assets/editorial-planner.png"
-                alt="Editorial Planner Review drafts screen with a list of generated drafts beside an editable article and its search result preview"
-                width="1440"
-                height="1000"
-                loading="lazy"
-              >
-            </a>
-          </div>
-        </article>
       </section>
 
       <section class="principles" aria-labelledby="principles-title">
