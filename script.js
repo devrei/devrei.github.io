@@ -81,3 +81,26 @@ if (carousel) {
 
   setPaused(paused);
 }
+
+const detailedWork = document.querySelector(".work");
+const backToIndex = document.querySelector("[data-back-to-index]");
+
+if (detailedWork && backToIndex) {
+  let frame;
+
+  function syncBackToIndex() {
+    backToIndex.hidden = detailedWork.getBoundingClientRect().top > window.innerHeight;
+    frame = undefined;
+  }
+
+  function queueBackToIndexSync() {
+    if (frame === undefined) {
+      frame = window.requestAnimationFrame(syncBackToIndex);
+    }
+  }
+
+  window.addEventListener("scroll", queueBackToIndexSync, { passive: true });
+  window.addEventListener("resize", queueBackToIndexSync);
+  window.addEventListener("pageshow", queueBackToIndexSync);
+  syncBackToIndex();
+}
