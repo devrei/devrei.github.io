@@ -23,9 +23,10 @@ project's capabilities change:
 - Agents: Memory Arena, Hwatu Arena, Northstar, Ring of Fire, Appliance Usage.
 - MCP: Memory Arena, Hwatu Arena, Appliance Usage.
 - Evaluation: numcheck, Memory Arena, Hwatu Arena, Hangul.
-- Vision: Memory Arena.
-- Structured generation: Hwatu Arena (optional schema-constrained moves), Editorial Planner.
+- Vision: Memory Arena, Asset Rich (experimental tag suggestions, limited testing).
+- Structured generation: Hwatu Arena (optional schema-constrained moves), Editorial Planner, Job Lens, Asset Rich (experimental).
 - React: Memory Arena, Hwatu Arena, Hangul, Ring of Fire, Editorial Planner.
 - HTMX: Northstar.
 - WebAssembly: Hwatu Arena, Ring of Fire.
 - DuckDB: Ring of Fire.
+- Desktop: Editorial Planner, Job Lens, Asset Rich.
