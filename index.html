@@ -276,7 +276,7 @@
               <strong>Multimodal evaluation</strong>
               <small>Roboflow Workflow Evals, MCP players and vision, memory and strategy failure analysis.</small>
             </div>
-            <ul class="ai-index-tags" aria-label="Memory Arena technologies"><li>Roboflow Evals</li><li>Vision</li><li>Go</li><li>React Router</li><li>MCP</li></ul>
+            <ul class="ai-index-tags" aria-label="Memory Arena technologies"><li>Roboflow Evals</li><li>Vision</li><li>Go</li><li>React Router</li><li>MCP</li><li>LangChain</li><li>LangSmith</li></ul>
           </a>
           <a href="#hwatu">
             <img class="ai-index-thumb" src="/assets/hwatu-ai.png" alt="" width="1440" height="1000" loading="lazy">
@@ -303,7 +303,7 @@
               <strong>Human-in-the-loop support</strong>
               <small>Grounded assistance, bounded tools and approval-gated actions in a real service workflow.</small>
             </div>
-            <ul class="ai-index-tags" aria-label="Northstar Service Desk technologies"><li>Human-in-loop</li><li>Retrieval</li><li>Go</li><li>HTMX</li><li>SQLite</li></ul>
+            <ul class="ai-index-tags" aria-label="Northstar Service Desk technologies"><li>Human-in-loop</li><li>Retrieval</li><li>Go</li><li>HTMX</li><li>SQLite</li><li>LangChain</li><li>LangSmith</li></ul>
           </a>
           <a href="#editorial">
             <img class="ai-index-thumb" src="/assets/editorial-planner.png" alt="" width="1440" height="1000" loading="lazy">
@@ -446,6 +446,8 @@
                   embeddings on 22 known card pairs. Full games then attribute
                   wasted turns to vision, memory or strategy, while checked MCP
                   tools let external agents play without seeing the answer key.
+                  An optional LangChain player records local analytics and can
+                  opt in to LangSmith tracing.
                 </p>
               </aside>
               <ul class="tags" aria-label="Technologies and AI capabilities">
@@ -456,6 +458,8 @@
                 <li>Vision models</li>
                 <li>Ollama</li>
                 <li>MCP</li>
+                <li>LangChain</li>
+                <li>LangSmith</li>
               </ul>
             </div>
             <a class="project-image-link" href="https://devrei.github.io/memory-arena/" aria-label="Open the Memory Arena live demo">
@@ -610,7 +614,8 @@
                   allowlisted, read-only tools. Go validates every request and
                   keeps routing, permissions, human approval and audit events
                   outside the model. Visitor-supplied provider keys never reach
-                  the application server.
+                  the application server. A separate LangChain CLI example can
+                  opt in to LangSmith tracing.
                 </p>
               </aside>
               <ul class="tags" aria-label="Technologies and AI capabilities">
@@ -621,6 +626,8 @@
                 <li>templ</li>
                 <li>HTMX</li>
                 <li>SQLite</li>
+                <li>LangChain</li>
+                <li>LangSmith</li>
               </ul>
             </div>
             <a class="project-image-link" href="https://github.com/devrei/it-support-workflow" aria-label="Open the Northstar Service Desk GitHub repository">
