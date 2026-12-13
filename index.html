@@ -13,7 +13,7 @@
     <title>Devrei — Selected work</title>
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/styles.css">
-    <script src="/script.js?v=20261213" defer></script>
+    <script src="/script.js?v=20261213-2" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -240,9 +240,25 @@
       <section class="ai-index" aria-labelledby="ai-index-title">
         <div class="section-heading ai-index-heading">
           <p class="eyebrow">AI systems at a glance</p>
-          <h2 id="ai-index-title">Ten products. Ten distinct AI patterns.</h2>
+          <h2 id="ai-index-title">Ten projects. Ten distinct AI patterns.</h2>
           <p>Each project gives AI a different job, with checks and human review suited to the work.</p>
         </div>
+        <div class="ai-index-toolbar" data-tag-filter hidden>
+          <button class="tag-filter-toggle" type="button" aria-expanded="false" aria-controls="tag-filter-menu" data-tag-filter-toggle>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+              <path d="M4 6h16M7 12h10m-7 6h4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/>
+            </svg>
+            <span data-tag-filter-label>Filter</span>
+          </button>
+          <div class="tag-filter-menu" id="tag-filter-menu" data-tag-filter-menu hidden>
+            <div class="tag-filter-head">
+              <strong>Filter by tag</strong>
+              <button type="button" data-tag-filter-clear hidden>Clear</button>
+            </div>
+            <div class="tag-filter-options" data-tag-filter-options></div>
+          </div>
+        </div>
+        <p class="tag-filter-status" data-tag-filter-status aria-live="polite"></p>
         <div class="ai-index-grid">
           <a href="#numcheck">
             <img class="ai-index-thumb" src="/assets/numcheck.png" alt="" width="1440" height="1000">
@@ -340,7 +356,7 @@
       <section class="work" id="work" aria-labelledby="work-title">
         <div class="section-heading work-heading">
           <p class="eyebrow">Selected work</p>
-          <h2 id="work-title">The products behind the patterns.</h2>
+          <h2 id="work-title">The projects behind the patterns.</h2>
         </div>
 
         <article class="project-entry" id="numcheck" aria-labelledby="numcheck-title">

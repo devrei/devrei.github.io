@@ -102,5 +102,94 @@ if (detailedWork && backToIndex) {
   window.addEventListener("scroll", queueBackToIndexSync, { passive: true });
   window.addEventListener("resize", queueBackToIndexSync);
   window.addEventListener("pageshow", queueBackToIndexSync);
+  window.addEventListener("portfolio-filter", queueBackToIndexSync);
   syncBackToIndex();
+}
+
+const tagFilter = document.querySelector("[data-tag-filter]");
+
+if (tagFilter) {
+  const toggle = tagFilter.querySelector("[data-tag-filter-toggle]");
+  const label = tagFilter.querySelector("[data-tag-filter-label]");
+  const menu = tagFilter.querySelector("[data-tag-filter-menu]");
+  const options = tagFilter.querySelector("[data-tag-filter-options]");
+  const clear = tagFilter.querySelector("[data-tag-filter-clear]");
+  const status = document.querySelector("[data-tag-filter-status]");
+  const projects = [...document.querySelectorAll(".ai-index-grid > a")];
+  const tagCounts = new Map();
+  let activeTag = "";
+
+  projects.forEach((project) => {
+    project.querySelectorAll(".ai-index-tags li").forEach((item) => {
+      const tag = item.textContent.trim();
+      tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+    });
+  });
+
+  function setMenuOpen(open) {
+    toggle.setAttribute("aria-expanded", String(open));
+    menu.hidden = !open;
+  }
+
+  function applyFilter(tag = "") {
+    activeTag = tag;
+    let visible = 0;
+
+    projects.forEach((project) => {
+      const tags = [...project.querySelectorAll(".ai-index-tags li")].map((item) => item.textContent.trim());
+      const matches = !activeTag || tags.includes(activeTag);
+      project.hidden = !matches;
+      if (matches) visible += 1;
+    });
+
+    options.querySelectorAll("button").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.tag === activeTag));
+    });
+    label.textContent = activeTag || "Filter";
+    clear.hidden = !activeTag;
+    status.textContent = activeTag
+      ? `${visible} ${visible === 1 ? "project" : "projects"} tagged ${activeTag}.`
+      : "";
+    window.dispatchEvent(new Event("portfolio-filter"));
+  }
+
+  [...tagCounts.entries()]
+    .sort(([tagA, countA], [tagB, countB]) => countB - countA || tagA.localeCompare(tagB))
+    .forEach(([tag, count]) => {
+      const button = document.createElement("button");
+      const name = document.createElement("span");
+      const total = document.createElement("span");
+      button.type = "button";
+      button.dataset.tag = tag;
+      button.setAttribute("aria-pressed", "false");
+      name.textContent = tag;
+      total.textContent = String(count);
+      total.className = "tag-filter-count";
+      button.append(name, total);
+      button.addEventListener("click", () => {
+        applyFilter(tag);
+        setMenuOpen(false);
+        toggle.focus();
+      });
+      options.append(button);
+    });
+
+  toggle.addEventListener("click", () => setMenuOpen(menu.hidden));
+  clear.addEventListener("click", () => {
+    applyFilter();
+    setMenuOpen(false);
+    toggle.focus();
+  });
+  document.addEventListener("click", (event) => {
+    if (!tagFilter.contains(event.target)) setMenuOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !menu.hidden) {
+      setMenuOpen(false);
+      toggle.focus();
+    }
+  });
+
+  tagFilter.hidden = false;
+  applyFilter();
 }

@@ -394,6 +394,118 @@ h1 {
   font-size: 1.1rem;
 }
 
+.ai-index-toolbar {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.75rem;
+}
+
+.tag-filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.tag-filter-toggle:hover,
+.tag-filter-toggle[aria-expanded="true"] {
+  border-color: #b8dcc4;
+  background: #f0f8f2;
+}
+
+.tag-filter-menu {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  width: min(32rem, calc(100vw - 2rem));
+  max-height: min(70vh, 32rem);
+  overflow-y: auto;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--panel);
+  box-shadow: 0 1rem 3rem rgb(25 25 25 / 16%);
+}
+
+.tag-filter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.tag-filter-head button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent-dark);
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.tag-filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.tag-filter-options button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid #cbd3ce;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tag-filter-options button:hover,
+.tag-filter-options button[aria-pressed="true"] {
+  border-color: #76a987;
+  background: #eaf6ed;
+  color: #195b36;
+}
+
+.tag-filter-count {
+  min-width: 1.25rem;
+  padding-inline: 0.3rem;
+  border-radius: 999px;
+  background: rgb(25 25 25 / 8%);
+  text-align: center;
+}
+
+.tag-filter-status {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: right;
+}
+
+.tag-filter-status:empty {
+  display: none;
+}
+
+.ai-index-grid a[hidden] {
+  display: none;
+}
+
 .ai-index-grid {
   display: grid;
   grid-template-columns: 1fr;
