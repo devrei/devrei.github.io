@@ -46,14 +46,14 @@
             </div>
             <div>
               <dt>AI systems</dt>
-              <dd><span>Agents <strong class="stack-count">5</strong></span><span>MCP <strong class="stack-count">3</strong></span><span>Evaluation <strong class="stack-count">4</strong></span><span>Vision <strong class="stack-count">1</strong></span><span>Structured generation <strong class="stack-count">2</strong></span></dd>
+              <dd><span>Agents <strong class="stack-count">5</strong></span><span>MCP <strong class="stack-count">3</strong></span><span>Evaluation <strong class="stack-count">4</strong></span><span>Vision <strong class="stack-count">1</strong></span><span>Structured generation <strong class="stack-count">3</strong></span></dd>
             </div>
             <div>
               <dt>Ship on</dt>
               <dd><span>React <strong class="stack-count">5</strong></span><span>HTMX <strong class="stack-count">1</strong></span><span>WebAssembly <strong class="stack-count">2</strong></span><span>DuckDB <strong class="stack-count">1</strong></span></dd>
             </div>
           </dl>
-          <p class="stack-note" id="stack-count-note">Counts refer to the eight projects in Selected work.</p>
+          <p class="stack-note" id="stack-count-note">Counts refer to the nine projects in Selected work.</p>
         </div>
         <figure class="hero-visual hero-carousel" data-carousel aria-label="Featured projects">
           <div class="hero-slides">
@@ -129,7 +129,7 @@
       <section class="ai-index" aria-labelledby="ai-index-title">
         <div class="section-heading ai-index-heading">
           <p class="eyebrow">AI systems at a glance</p>
-          <h2 id="ai-index-title">Eight products. Eight distinct AI patterns.</h2>
+          <h2 id="ai-index-title">Nine products. Nine distinct AI patterns.</h2>
           <p>Each project gives the model a different job—and keeps deterministic code in charge of the facts.</p>
         </div>
         <div class="ai-index-grid">
@@ -195,6 +195,14 @@
               <span class="ai-index-number">08 · Appliance Usage</span>
               <strong>Grounded agents and MCP</strong>
               <small>Seven transparent data tools for hosted models, local Ollama and MCP clients.</small>
+            </div>
+          </a>
+          <a href="#job-lens">
+            <img class="ai-index-thumb" src="/assets/job-lens.png" alt="" width="1440" height="1000" loading="lazy">
+            <div class="ai-index-copy">
+              <span class="ai-index-number">09 · Job Lens</span>
+              <strong>Quote-checked job comparison</strong>
+              <small>A local model compares a posting with your profile; every quote it cites is checked word for word.</small>
             </div>
           </a>
         </div>
@@ -637,6 +645,60 @@
                 alt="Appliance Usage replaying a real home's day on a 24-hour dial with a live appliance history"
                 width="1400"
                 height="1000"
+              >
+            </a>
+          </div>
+        </article>
+
+        <article class="project-entry" id="job-lens" aria-labelledby="job-lens-title">
+          <div class="project-heading">
+            <div>
+              <p class="eyebrow">Desktop app · Local models</p>
+              <h3 id="job-lens-title">Job Lens</h3>
+            </div>
+            <div class="entry-links" aria-label="Job Lens links">
+              <a class="primary-link" href="https://devrei.github.io/job-lens/">Project site</a>
+              <a class="secondary-link" href="https://github.com/devrei/job-lens">GitHub repository</a>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-copy">
+              <p class="project-type">Electron · Local LLM · Seven languages</p>
+              <h4>Compare a job posting with your own profile.</h4>
+              <p>
+                A desktop app for a job search. Keep one career profile and an
+                editable resume draft for each kind of role, paste a posting to
+                see how it matches each target, and track applications and
+                deadlines on a calendar. Everything is stored on your computer.
+              </p>
+              <aside class="ai-callout" aria-label="Job Lens AI engineering">
+                <p class="ai-callout-label">AI engineering</p>
+                <p>
+                  Comparisons call Ollama with a JSON schema for the reply. Every
+                  quote the model cites is checked word for word against the
+                  profile or posting it came from, and dates and applicant counts
+                  must be quoted to be shown. Posting text is treated as data, not
+                  instructions, and the model's confidence labels are marked as
+                  its own judgment.
+                </p>
+              </aside>
+              <ul class="tags" aria-label="Technologies and AI capabilities">
+                <li>Structured output</li>
+                <li>Grounded quotes</li>
+                <li>Local models</li>
+                <li>Ollama</li>
+                <li>Electron</li>
+                <li>SQLite</li>
+              </ul>
+            </div>
+            <a class="project-image-link" href="https://devrei.github.io/job-lens/" aria-label="Open the Job Lens project site">
+              <img
+                src="/assets/job-lens.png"
+                alt="Job Lens project site showing a sample comparison of a job posting against three target roles"
+                width="1440"
+                height="1000"
+                loading="lazy"
               >
             </a>
           </div>
