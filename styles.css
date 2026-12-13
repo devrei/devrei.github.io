@@ -427,6 +427,11 @@ h1 {
   text-transform: uppercase;
 }
 
+.ai-index-grid a:hover .ai-index-number,
+.ai-index-grid a:focus-visible .ai-index-number {
+  color: #195b36;
+}
+
 .ai-index-grid strong {
   margin-top: 2rem;
   font-size: clamp(1.35rem, 3vw, 2rem);
