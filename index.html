@@ -42,18 +42,18 @@
           <dl class="stack" aria-label="Core capabilities used across these projects" aria-describedby="stack-count-note">
             <div>
               <dt>Build with</dt>
-              <dd><span>Go <strong class="stack-count">4</strong></span><span>TypeScript <strong class="stack-count">6</strong></span><span>Python <strong class="stack-count">2</strong></span></dd>
+              <dd><span>Go <strong class="stack-count">4</strong></span><span>TypeScript <strong class="stack-count">6</strong></span><span>Python <strong class="stack-count">3</strong></span></dd>
             </div>
             <div>
               <dt>AI systems</dt>
-              <dd><span>Agents <strong class="stack-count">5</strong></span><span>MCP <strong class="stack-count">3</strong></span><span>Evaluation <strong class="stack-count">4</strong></span><span>Vision <strong class="stack-count">2</strong></span><span>Structured generation <strong class="stack-count">4</strong></span></dd>
+              <dd><span>Agents <strong class="stack-count">6</strong></span><span>MCP <strong class="stack-count">4</strong></span><span>Evaluation <strong class="stack-count">4</strong></span><span>Vision <strong class="stack-count">1</strong></span><span>Structured generation <strong class="stack-count">3</strong></span></dd>
             </div>
             <div>
               <dt>Ship on</dt>
-              <dd><span>React <strong class="stack-count">5</strong></span><span>HTMX <strong class="stack-count">1</strong></span><span>WebAssembly <strong class="stack-count">2</strong></span><span>DuckDB <strong class="stack-count">1</strong></span><span>Desktop <strong class="stack-count">3</strong></span></dd>
+              <dd><span>React <strong class="stack-count">6</strong></span><span>HTMX <strong class="stack-count">1</strong></span><span>WebAssembly <strong class="stack-count">2</strong></span><span>DuckDB <strong class="stack-count">1</strong></span><span>Desktop <strong class="stack-count">2</strong></span></dd>
             </div>
           </dl>
-          <p class="stack-note" id="stack-count-note">Counts refer to the ten projects in Selected work, including work in progress.</p>
+          <p class="stack-note" id="stack-count-note">Counts refer to the ten projects in Selected work.</p>
         </div>
         <figure class="hero-visual hero-carousel" data-carousel aria-label="Featured projects">
           <div class="hero-slides">
@@ -145,6 +145,24 @@
             </a>
             <a
               class="hero-slide"
+              href="https://devrei.github.io/agent-workflow/"
+              data-title="Agent Toolbench"
+              data-caption="Every orchestration step visible, from MCP retrieval to the model response."
+              aria-label="Open the Agent Toolbench live demo"
+              style="--slide-bg: #f5f7f3"
+              aria-hidden="true"
+              tabindex="-1"
+            >
+              <img
+                src="/assets/agent-toolbench.svg"
+                alt="Agent Toolbench showing an observable LangGraph, MCP and Ollama workflow"
+                width="1440"
+                height="1000"
+                loading="lazy"
+              >
+            </a>
+            <a
+              class="hero-slide"
               href="https://github.com/devrei/editorial-planner"
               data-title="Editorial Planner"
               data-caption="A local model drafts articles; an editor reviews and schedules them."
@@ -225,10 +243,11 @@
                 <button type="button" data-slide-to="2" aria-label="Show Hwatu Arena">03</button>
                 <button type="button" data-slide-to="3" aria-label="Show Hangul">04</button>
                 <button type="button" data-slide-to="4" aria-label="Show Northstar Service Desk">05</button>
-                <button type="button" data-slide-to="5" aria-label="Show Editorial Planner">06</button>
-                <button type="button" data-slide-to="6" aria-label="Show Ring of Fire">07</button>
-                <button type="button" data-slide-to="7" aria-label="Show Appliance Usage">08</button>
-                <button type="button" data-slide-to="8" aria-label="Show Job Lens">09</button>
+                <button type="button" data-slide-to="5" aria-label="Show Agent Toolbench">06</button>
+                <button type="button" data-slide-to="6" aria-label="Show Editorial Planner">07</button>
+                <button type="button" data-slide-to="7" aria-label="Show Ring of Fire">08</button>
+                <button type="button" data-slide-to="8" aria-label="Show Appliance Usage">09</button>
+                <button type="button" data-slide-to="9" aria-label="Show Job Lens">10</button>
               </div>
               <button class="carousel-arrow" type="button" data-carousel-next aria-label="Show next project">→</button>
               <button class="carousel-toggle" type="button" data-carousel-toggle aria-label="Pause automatic slides">Pause</button>
@@ -305,10 +324,19 @@
             </div>
             <ul class="ai-index-tags" aria-label="Northstar Service Desk technologies"><li>Human-in-loop</li><li>Retrieval</li><li>Go</li><li>HTMX</li><li>SQLite</li><li>LangChain</li><li>LangSmith</li></ul>
           </a>
+          <a href="#agent-toolbench">
+            <img class="ai-index-thumb" src="/assets/agent-toolbench.svg" alt="" width="1440" height="1000" loading="lazy">
+            <div class="ai-index-copy">
+              <span class="ai-index-number">06 · Agent Toolbench</span>
+              <strong>Observable agent workflow</strong>
+              <small>LangGraph streams every MCP, model, translation and speech step into an inspectable interface.</small>
+            </div>
+            <ul class="ai-index-tags" aria-label="Agent Toolbench technologies"><li>LangGraph</li><li>MCP</li><li>Ollama</li><li>Next.js</li><li>FastAPI</li></ul>
+          </a>
           <a href="#editorial">
             <img class="ai-index-thumb" src="/assets/editorial-planner.png" alt="" width="1440" height="1000" loading="lazy">
             <div class="ai-index-copy">
-              <span class="ai-index-number">06 · Editorial Planner</span>
+              <span class="ai-index-number">07 · Editorial Planner</span>
               <strong>Schema-checked drafting with a local model</strong>
               <small>Ollama drafts and translations checked against JSON schemas, then reviewed and scheduled by a person.</small>
             </div>
@@ -317,7 +345,7 @@
           <a href="#ring">
             <img class="ai-index-thumb" src="/assets/ring-of-fire.png" alt="" width="1440" height="1000" loading="lazy">
             <div class="ai-index-copy">
-              <span class="ai-index-number">07 · Ring of Fire</span>
+              <span class="ai-index-number">08 · Ring of Fire</span>
               <strong>Guarded data agent</strong>
               <small>Browser-only tool calling grounded in checked USGS and NOAA queries.</small>
             </div>
@@ -326,7 +354,7 @@
           <a href="#appliance">
             <img class="ai-index-thumb" src="/assets/appliance-usage.png" alt="" width="1400" height="1000" loading="lazy">
             <div class="ai-index-copy">
-              <span class="ai-index-number">08 · Appliance Usage</span>
+              <span class="ai-index-number">09 · Appliance Usage</span>
               <strong>Grounded agents and MCP</strong>
               <small>Seven transparent data tools for hosted models, local Ollama and MCP clients.</small>
             </div>
@@ -335,20 +363,11 @@
           <a href="#job-lens">
             <img class="ai-index-thumb" src="/assets/job-lens.png" alt="" width="1440" height="1000" loading="lazy">
             <div class="ai-index-copy">
-              <span class="ai-index-number">09 · Job Lens</span>
+              <span class="ai-index-number">10 · Job Lens</span>
               <strong>Quote-checked job comparison</strong>
               <small>A local model compares a posting with your profile; every quote it cites is checked word for word.</small>
             </div>
             <ul class="ai-index-tags" aria-label="Job Lens technologies"><li>Structured output</li><li>Grounded quotes</li><li>Ollama</li><li>Electron</li><li>SQLite</li></ul>
-          </a>
-          <a href="#asset-rich">
-            <img class="ai-index-thumb" src="/assets/asset-rich.svg" alt="" width="1200" height="630" loading="lazy">
-            <div class="ai-index-copy">
-              <span class="ai-index-number">10 · Asset Rich</span>
-              <strong>Local image organization · in progress</strong>
-              <small>Browse and tag a personal image library, with optional local or cloud AI suggestions.</small>
-            </div>
-            <ul class="ai-index-tags" aria-label="Asset Rich technologies"><li>Local-first</li><li>Ollama</li><li>Tauri</li><li>Rust</li><li>SQLite</li></ul>
           </a>
         </div>
       </section>
@@ -642,6 +661,63 @@
           </div>
         </article>
 
+        <article class="project-entry" id="agent-toolbench" aria-labelledby="agent-toolbench-title">
+          <div class="project-heading">
+            <div>
+              <p class="eyebrow">Agent workflow · Observable execution</p>
+              <h3 id="agent-toolbench-title">Agent Toolbench</h3>
+            </div>
+            <div class="entry-links" aria-label="Agent Toolbench links">
+              <a class="primary-link" href="https://devrei.github.io/agent-workflow/">Live demo</a>
+              <a class="secondary-link" href="https://github.com/devrei/agent-workflow">GitHub repository</a>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-copy">
+              <p class="project-type">LangGraph · MCP · Local models</p>
+              <h4>Every agent step, visible while it runs.</h4>
+              <p>
+                A document assistant and translator built around ten fictional
+                business branches. Ask by text or voice, inspect the source
+                profiles, and follow retrieval, generation, translation and
+                speech as separate workflow steps instead of waiting behind a
+                chat spinner.
+              </p>
+              <aside class="ai-callout" aria-label="Agent Toolbench AI engineering">
+                <p class="ai-callout-label">AI engineering</p>
+                <p>
+                  A Next.js interface consumes streamed events from a FastAPI
+                  and LangGraph backend. The graph calls one bounded, read-only
+                  MCP document tool before Ollama generates an answer; the model
+                  does not choose arbitrary tools. Typed payload limits,
+                  concurrency controls, explicit error branches and local or
+                  hosted inference keep the system's boundaries visible.
+                </p>
+              </aside>
+              <ul class="tags" aria-label="Technologies and AI capabilities">
+                <li>LangGraph</li>
+                <li>MCP</li>
+                <li>Ollama</li>
+                <li>FastAPI</li>
+                <li>Next.js</li>
+                <li>Python</li>
+                <li>Voice</li>
+                <li>Streaming</li>
+              </ul>
+            </div>
+            <a class="project-image-link" href="https://devrei.github.io/agent-workflow/" aria-label="Open the Agent Toolbench live demo">
+              <img
+                src="/assets/agent-toolbench.svg"
+                alt="Agent Toolbench showing an observable LangGraph, MCP and Ollama workflow"
+                width="1440"
+                height="1000"
+                loading="lazy"
+              >
+            </a>
+          </div>
+        </article>
+
         <article class="project-entry" id="editorial" aria-labelledby="editorial-title">
           <div class="project-heading">
             <div>
@@ -860,44 +936,6 @@
           </div>
         </article>
 
-        <article class="project-entry" id="asset-rich" aria-labelledby="asset-rich-title">
-          <div class="project-heading">
-            <div>
-              <p class="eyebrow">Desktop app · Work in progress</p>
-              <h3 id="asset-rich-title">Asset Rich</h3>
-            </div>
-            <div class="entry-links" aria-label="Asset Rich links">
-              <a class="primary-link" href="https://devrei.github.io/assets-builder/">Project site</a>
-              <a class="secondary-link" href="https://github.com/devrei/assets-builder">GitHub repository</a>
-            </div>
-          </div>
-          <div class="project-card">
-            <div class="project-copy">
-              <p class="project-type">Tauri · Rust · SQLite</p>
-              <h4>A local home for an image collection.</h4>
-              <p>
-                Browse images in existing folders, add tags and favorites, and
-                keep your files where they are. Experimental tag suggestions
-                can run locally with Ollama or use Roboflow after you confirm
-                an upload. Review suggestions before saving; quality varies.
-              </p>
-              <p>
-                OpenAI image generation and review are optional and off by
-                default. Live generation has not yet been verified end to end.
-              </p>
-              <ul class="tags" aria-label="Technologies and capabilities">
-                <li>Local-first</li>
-                <li>Ollama</li>
-                <li>Tauri</li>
-                <li>Rust</li>
-                <li>SQLite</li>
-              </ul>
-            </div>
-            <div class="project-image-link">
-              <img src="/assets/asset-rich.svg" alt="Asset Rich illustrated image-library concept" width="1200" height="630" loading="lazy">
-            </div>
-          </div>
-        </article>
       </section>
 
       <section class="principles" aria-labelledby="principles-title">

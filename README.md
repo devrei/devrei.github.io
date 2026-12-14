@@ -19,14 +19,14 @@ project's capabilities change:
 
 - Go: numcheck, Memory Arena, Hwatu Arena, Northstar.
 - TypeScript: numcheck, Memory Arena, Hwatu Arena, Hangul, Ring of Fire, Editorial Planner.
-- Python: Ring of Fire, Appliance Usage.
-- Agents: Memory Arena, Hwatu Arena, Northstar, Ring of Fire, Appliance Usage.
-- MCP: Memory Arena, Hwatu Arena, Appliance Usage.
+- Python: Agent Toolbench, Ring of Fire, Appliance Usage.
+- Agents: Memory Arena, Hwatu Arena, Northstar, Agent Toolbench, Ring of Fire, Appliance Usage.
+- MCP: Memory Arena, Hwatu Arena, Agent Toolbench, Appliance Usage.
 - Evaluation: numcheck, Memory Arena, Hwatu Arena, Hangul.
-- Vision: Memory Arena, Asset Rich (experimental tag suggestions, limited testing).
-- Structured generation: Hwatu Arena (optional schema-constrained moves), Editorial Planner, Job Lens, Asset Rich (experimental).
-- React: Memory Arena, Hwatu Arena, Hangul, Ring of Fire, Editorial Planner.
+- Vision: Memory Arena.
+- Structured generation: Hwatu Arena (optional schema-constrained moves), Editorial Planner, Job Lens.
+- React: Memory Arena, Hwatu Arena, Hangul, Agent Toolbench, Ring of Fire, Editorial Planner.
 - HTMX: Northstar.
 - WebAssembly: Hwatu Arena, Ring of Fire.
 - DuckDB: Ring of Fire.
-- Desktop: Editorial Planner, Job Lens, Asset Rich.
+- Desktop: Editorial Planner, Job Lens.
