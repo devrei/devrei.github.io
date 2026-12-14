@@ -127,24 +127,6 @@
             </a>
             <a
               class="hero-slide"
-              href="https://github.com/devrei/it-support-workflow"
-              data-title="Northstar Service Desk"
-              data-caption="Grounded support answers, with actions that wait for a person’s approval."
-              aria-label="Open the Northstar Service Desk GitHub repository"
-              style="--slide-bg: #ffffff"
-              aria-hidden="true"
-              tabindex="-1"
-            >
-              <img
-                src="/assets/northstar-service-desk.webp"
-                alt="Northstar Service Desk agent workspace with a ticket queue, selected request, proposed action and ticket details"
-                width="1500"
-                height="878"
-                loading="lazy"
-              >
-            </a>
-            <a
-              class="hero-slide"
               href="https://devrei.github.io/agent-workflow/"
               data-title="Agent Toolbench"
               data-caption="Every orchestration step visible, from MCP retrieval to the model response."
@@ -158,6 +140,24 @@
                 alt="Agent Toolbench showing an observable LangGraph, MCP and Ollama workflow"
                 width="1440"
                 height="1000"
+                loading="lazy"
+              >
+            </a>
+            <a
+              class="hero-slide"
+              href="https://github.com/devrei/it-support-workflow"
+              data-title="Northstar Service Desk"
+              data-caption="Grounded support answers, with actions that wait for a person’s approval."
+              aria-label="Open the Northstar Service Desk GitHub repository"
+              style="--slide-bg: #ffffff"
+              aria-hidden="true"
+              tabindex="-1"
+            >
+              <img
+                src="/assets/northstar-service-desk.webp"
+                alt="Northstar Service Desk agent workspace with a ticket queue, selected request, proposed action and ticket details"
+                width="1500"
+                height="878"
                 loading="lazy"
               >
             </a>
@@ -242,8 +242,8 @@
                 <button type="button" data-slide-to="1" aria-label="Show Memory Arena">02</button>
                 <button type="button" data-slide-to="2" aria-label="Show Hwatu Arena">03</button>
                 <button type="button" data-slide-to="3" aria-label="Show Hangul">04</button>
-                <button type="button" data-slide-to="4" aria-label="Show Northstar Service Desk">05</button>
-                <button type="button" data-slide-to="5" aria-label="Show Agent Toolbench">06</button>
+                <button type="button" data-slide-to="4" aria-label="Show Agent Toolbench">05</button>
+                <button type="button" data-slide-to="5" aria-label="Show Northstar Service Desk">06</button>
                 <button type="button" data-slide-to="6" aria-label="Show Editorial Planner">07</button>
                 <button type="button" data-slide-to="7" aria-label="Show Ring of Fire">08</button>
                 <button type="button" data-slide-to="8" aria-label="Show Appliance Usage">09</button>
@@ -315,23 +315,23 @@
             </div>
             <ul class="ai-index-tags" aria-label="Hangul technologies"><li>Evaluation</li><li>Benchmark</li><li>Local models</li><li>Next.js</li><li>Five languages</li></ul>
           </a>
-          <a href="#northstar">
-            <img class="ai-index-thumb" src="/assets/northstar-service-desk.webp" alt="" width="1500" height="878" loading="lazy">
-            <div class="ai-index-copy">
-              <span class="ai-index-number">05 · Northstar Service Desk</span>
-              <strong>Human-in-the-loop support</strong>
-              <small>Grounded assistance, bounded tools and approval-gated actions in a real service workflow.</small>
-            </div>
-            <ul class="ai-index-tags" aria-label="Northstar Service Desk technologies"><li>Human-in-loop</li><li>Retrieval</li><li>Go</li><li>HTMX</li><li>SQLite</li><li>LangChain</li><li>LangSmith</li></ul>
-          </a>
           <a href="#agent-toolbench">
             <img class="ai-index-thumb" src="/assets/agent-toolbench.svg" alt="" width="1440" height="1000" loading="lazy">
             <div class="ai-index-copy">
-              <span class="ai-index-number">06 · Agent Toolbench</span>
+              <span class="ai-index-number">05 · Agent Toolbench</span>
               <strong>Observable agent workflow</strong>
               <small>LangGraph streams every MCP, model, translation and speech step into an inspectable interface.</small>
             </div>
             <ul class="ai-index-tags" aria-label="Agent Toolbench technologies"><li>LangGraph</li><li>MCP</li><li>Ollama</li><li>Next.js</li><li>FastAPI</li></ul>
+          </a>
+          <a href="#northstar">
+            <img class="ai-index-thumb" src="/assets/northstar-service-desk.webp" alt="" width="1500" height="878" loading="lazy">
+            <div class="ai-index-copy">
+              <span class="ai-index-number">06 · Northstar Service Desk</span>
+              <strong>Human-in-the-loop support</strong>
+              <small>Grounded assistance, bounded tools and approval-gated actions in a real service workflow.</small>
+            </div>
+            <ul class="ai-index-tags" aria-label="Northstar Service Desk technologies"><li>Human-in-loop</li><li>Retrieval</li><li>Go</li><li>HTMX</li><li>SQLite</li><li>LangChain</li><li>LangSmith</li></ul>
           </a>
           <a href="#editorial">
             <img class="ai-index-thumb" src="/assets/editorial-planner.png" alt="" width="1440" height="1000" loading="lazy">
@@ -604,63 +604,6 @@
           </div>
         </article>
 
-        <article class="project-entry" id="northstar" aria-labelledby="northstar-title">
-          <div class="project-heading">
-            <div>
-              <p class="eyebrow">Service operations · Human-in-the-loop AI</p>
-              <h3 id="northstar-title">Northstar Service Desk</h3>
-            </div>
-            <div class="entry-links" aria-label="Northstar Service Desk links">
-              <a class="primary-link" href="https://github.com/devrei/it-support-workflow">GitHub repository</a>
-            </div>
-          </div>
-
-          <div class="project-card">
-            <div class="project-copy">
-              <p class="project-type">Support workflow · Human approval</p>
-              <h4>AI can recommend. The workflow stays in control.</h4>
-              <p>
-                A synthetic help desk that turns structured intake into service
-                levels, queues and response targets, then gives agents a real
-                workspace for reviewing evidence, approvals and audit history.
-                Requesters, agents and reviewers each get a purpose-built view.
-              </p>
-              <aside class="ai-callout" aria-label="Northstar Service Desk AI engineering">
-                <p class="ai-callout-label">AI engineering</p>
-                <p>
-                  A browser-only assistant can retrieve cited support guidance
-                  and inspect mock account or device state through three
-                  allowlisted, read-only tools. Go validates every request and
-                  keeps routing, permissions, human approval and audit events
-                  outside the model. Visitor-supplied provider keys never reach
-                  the application server. A separate LangChain CLI example can
-                  opt in to LangSmith tracing.
-                </p>
-              </aside>
-              <ul class="tags" aria-label="Technologies and AI capabilities">
-                <li>Human-in-the-loop</li>
-                <li>Tool calling</li>
-                <li>Retrieval</li>
-                <li>Go</li>
-                <li>templ</li>
-                <li>HTMX</li>
-                <li>SQLite</li>
-                <li>LangChain</li>
-                <li>LangSmith</li>
-              </ul>
-            </div>
-            <a class="project-image-link" href="https://github.com/devrei/it-support-workflow" aria-label="Open the Northstar Service Desk GitHub repository">
-              <img
-                src="/assets/northstar-service-desk.webp"
-                alt="Northstar Service Desk agent workspace with a ticket queue, selected request, proposed action and ticket details"
-                width="1500"
-                height="878"
-                loading="lazy"
-              >
-            </a>
-          </div>
-        </article>
-
         <article class="project-entry" id="agent-toolbench" aria-labelledby="agent-toolbench-title">
           <div class="project-heading">
             <div>
@@ -712,6 +655,63 @@
                 alt="Agent Toolbench showing an observable LangGraph, MCP and Ollama workflow"
                 width="1440"
                 height="1000"
+                loading="lazy"
+              >
+            </a>
+          </div>
+        </article>
+
+        <article class="project-entry" id="northstar" aria-labelledby="northstar-title">
+          <div class="project-heading">
+            <div>
+              <p class="eyebrow">Service operations · Human-in-the-loop AI</p>
+              <h3 id="northstar-title">Northstar Service Desk</h3>
+            </div>
+            <div class="entry-links" aria-label="Northstar Service Desk links">
+              <a class="primary-link" href="https://github.com/devrei/it-support-workflow">GitHub repository</a>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-copy">
+              <p class="project-type">Support workflow · Human approval</p>
+              <h4>AI can recommend. The workflow stays in control.</h4>
+              <p>
+                A synthetic help desk that turns structured intake into service
+                levels, queues and response targets, then gives agents a real
+                workspace for reviewing evidence, approvals and audit history.
+                Requesters, agents and reviewers each get a purpose-built view.
+              </p>
+              <aside class="ai-callout" aria-label="Northstar Service Desk AI engineering">
+                <p class="ai-callout-label">AI engineering</p>
+                <p>
+                  A browser-only assistant can retrieve cited support guidance
+                  and inspect mock account or device state through three
+                  allowlisted, read-only tools. Go validates every request and
+                  keeps routing, permissions, human approval and audit events
+                  outside the model. Visitor-supplied provider keys never reach
+                  the application server. A separate LangChain CLI example can
+                  opt in to LangSmith tracing.
+                </p>
+              </aside>
+              <ul class="tags" aria-label="Technologies and AI capabilities">
+                <li>Human-in-the-loop</li>
+                <li>Tool calling</li>
+                <li>Retrieval</li>
+                <li>Go</li>
+                <li>templ</li>
+                <li>HTMX</li>
+                <li>SQLite</li>
+                <li>LangChain</li>
+                <li>LangSmith</li>
+              </ul>
+            </div>
+            <a class="project-image-link" href="https://github.com/devrei/it-support-workflow" aria-label="Open the Northstar Service Desk GitHub repository">
+              <img
+                src="/assets/northstar-service-desk.webp"
+                alt="Northstar Service Desk agent workspace with a ticket queue, selected request, proposed action and ticket details"
+                width="1500"
+                height="878"
                 loading="lazy"
               >
             </a>
