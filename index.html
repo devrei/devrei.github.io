@@ -46,14 +46,14 @@
             </div>
             <div>
               <dt>AI systems</dt>
-              <dd><span>Agents <strong class="stack-count">6</strong></span><span>MCP <strong class="stack-count">4</strong></span><span>Evaluation <strong class="stack-count">4</strong></span><span>Vision <strong class="stack-count">1</strong></span><span>Structured generation <strong class="stack-count">3</strong></span></dd>
+              <dd><span>Agents <strong class="stack-count">7</strong></span><span>MCP <strong class="stack-count">4</strong></span><span>Evaluation <strong class="stack-count">4</strong></span><span>Vision <strong class="stack-count">1</strong></span><span>Structured generation <strong class="stack-count">3</strong></span></dd>
             </div>
             <div>
               <dt>Ship on</dt>
               <dd><span>React <strong class="stack-count">6</strong></span><span>HTMX <strong class="stack-count">1</strong></span><span>WebAssembly <strong class="stack-count">2</strong></span><span>DuckDB <strong class="stack-count">1</strong></span><span>Desktop <strong class="stack-count">2</strong></span></dd>
             </div>
           </dl>
-          <p class="stack-note" id="stack-count-note">Counts refer to the ten projects in Selected work.</p>
+          <p class="stack-note" id="stack-count-note">Counts refer to the eleven projects in Selected work.</p>
         </div>
         <figure class="hero-visual hero-carousel" data-carousel aria-label="Featured projects">
           <div class="hero-slides">
@@ -259,7 +259,7 @@
       <section class="ai-index" aria-labelledby="ai-index-title">
         <div class="section-heading ai-index-heading">
           <p class="eyebrow">AI systems at a glance</p>
-          <h2 id="ai-index-title">Ten projects. Ten distinct AI patterns.</h2>
+          <h2 id="ai-index-title">Eleven projects. Eleven distinct AI patterns.</h2>
           <p>Each project gives AI a different job, with checks and human review suited to the work.</p>
         </div>
         <div class="ai-index-toolbar" data-tag-filter hidden>
@@ -324,10 +324,19 @@
             </div>
             <ul class="ai-index-tags" aria-label="Agent Toolbench technologies"><li>LangGraph</li><li>MCP</li><li>Ollama</li><li>Next.js</li><li>FastAPI</li></ul>
           </a>
+          <a href="#tarot">
+            <img class="ai-index-thumb" src="/assets/tarot-reading.png" alt="" width="1440" height="1000" loading="lazy">
+            <div class="ai-index-copy">
+              <span class="ai-index-number">06 · Tarot Reading</span>
+              <strong>An agent team that ships to a live site</strong>
+              <small>Planner, coder and a reviewer on a different model change the app from GitHub issues; a person approves each plan and merge.</small>
+            </div>
+            <ul class="ai-index-tags" aria-label="Tarot Reading technologies"><li>Multi-agent</li><li>Code review</li><li>Guardrails</li><li>Ollama</li><li>GitHub Actions</li></ul>
+          </a>
           <a href="#northstar">
             <img class="ai-index-thumb" src="/assets/northstar-service-desk.webp" alt="" width="1500" height="878" loading="lazy">
             <div class="ai-index-copy">
-              <span class="ai-index-number">06 · Northstar Service Desk</span>
+              <span class="ai-index-number">07 · Northstar Service Desk</span>
               <strong>Human-in-the-loop support</strong>
               <small>Grounded assistance, bounded tools and approval-gated actions in a real service workflow.</small>
             </div>
@@ -336,7 +345,7 @@
           <a href="#editorial">
             <img class="ai-index-thumb" src="/assets/editorial-planner.png" alt="" width="1440" height="1000" loading="lazy">
             <div class="ai-index-copy">
-              <span class="ai-index-number">07 · Editorial Planner</span>
+              <span class="ai-index-number">08 · Editorial Planner</span>
               <strong>Schema-checked drafting with a local model</strong>
               <small>Ollama drafts and translations checked against JSON schemas, then reviewed and scheduled by a person.</small>
             </div>
@@ -345,7 +354,7 @@
           <a href="#ring">
             <img class="ai-index-thumb" src="/assets/ring-of-fire.png" alt="" width="1440" height="1000" loading="lazy">
             <div class="ai-index-copy">
-              <span class="ai-index-number">08 · Ring of Fire</span>
+              <span class="ai-index-number">09 · Ring of Fire</span>
               <strong>Guarded data agent</strong>
               <small>Browser-only tool calling grounded in checked USGS and NOAA queries.</small>
             </div>
@@ -354,7 +363,7 @@
           <a href="#appliance">
             <img class="ai-index-thumb" src="/assets/appliance-usage.png" alt="" width="1400" height="1000" loading="lazy">
             <div class="ai-index-copy">
-              <span class="ai-index-number">09 · Appliance Usage</span>
+              <span class="ai-index-number">10 · Appliance Usage</span>
               <strong>Grounded agents and MCP</strong>
               <small>Seven transparent data tools for hosted models, local Ollama and MCP clients.</small>
             </div>
@@ -363,7 +372,7 @@
           <a href="#job-lens">
             <img class="ai-index-thumb" src="/assets/job-lens.png" alt="" width="1440" height="1000" loading="lazy">
             <div class="ai-index-copy">
-              <span class="ai-index-number">10 · Job Lens</span>
+              <span class="ai-index-number">11 · Job Lens</span>
               <strong>Quote-checked job comparison</strong>
               <small>A local model compares a posting with your profile; every quote it cites is checked word for word.</small>
             </div>
@@ -653,6 +662,66 @@
               <img
                 src="/assets/agent-toolbench.svg"
                 alt="Agent Toolbench showing an observable LangGraph, MCP and Ollama workflow"
+                width="1440"
+                height="1000"
+                loading="lazy"
+              >
+            </a>
+          </div>
+        </article>
+
+        <article class="project-entry" id="tarot" aria-labelledby="tarot-title">
+          <div class="project-heading">
+            <div>
+              <p class="eyebrow">Agentic software delivery · People hold the gates</p>
+              <h3 id="tarot-title">Tarot Reading</h3>
+            </div>
+            <div class="entry-links" aria-label="Tarot Reading links">
+              <a class="primary-link" href="https://tarot-reading-practice.vercel.app/">Live demo</a>
+              <a class="secondary-link" href="https://tarot-reading-practice.vercel.app/agents.html">How it's built</a>
+              <a class="secondary-link" href="https://github.com/devrei/tarot-reading">GitHub repository</a>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-copy">
+              <p class="project-type">Ollama Cloud · GitHub Actions · Node.js</p>
+              <h4>A live app, changed by an AI agent team.</h4>
+              <p>
+                A tarot reader for reflection and entertainment, with eight
+                reader tones. New tones, a new colour scheme and the site's own
+                "How it's built" page were planned, written and first reviewed
+                by agents. That page shows every agent task with its models,
+                steps and tokens, including a request the planner refused as
+                unsafe, and lists what went wrong while the team was built.
+              </p>
+              <aside class="ai-callout" aria-label="Tarot Reading AI engineering">
+                <p class="ai-callout-label">AI engineering</p>
+                <p>
+                  A planner reads a GitHub issue and posts a plan; nothing is
+                  built until a person approves it. The coder works through six
+                  sandboxed tools that cannot change protected files such as the
+                  safety tests. Automated checks cap the change's size, require
+                  a test change and scan for secrets. A reviewer on a different
+                  model family then checks the change against written review
+                  rules, with at most two rounds. A person merges, and Vercel
+                  puts it live.
+                </p>
+              </aside>
+              <ul class="tags" aria-label="Technologies and AI capabilities">
+                <li>Multi-agent</li>
+                <li>Code review</li>
+                <li>Guardrails</li>
+                <li>Ollama</li>
+                <li>GitHub Actions</li>
+                <li>Node.js</li>
+                <li>JavaScript</li>
+              </ul>
+            </div>
+            <a class="project-image-link" href="https://tarot-reading-practice.vercel.app/agents.html" aria-label="Open the Tarot Reading How it's built page">
+              <img
+                src="/assets/tarot-reading.png"
+                alt="The Tarot Reading agent record: 8 tasks, 7 merged, 1 refused, with models, steps and tokens per task"
                 width="1440"
                 height="1000"
                 loading="lazy"
