@@ -116,8 +116,13 @@ if (tagFilter) {
   const clear = tagFilter.querySelector("[data-tag-filter-clear]");
   const status = document.querySelector("[data-tag-filter-status]");
   const projects = [...document.querySelectorAll(".ai-index-grid > a")];
+  const loadMoreContainer = document.querySelector("[data-project-load-more-container]");
+  const loadMore = document.querySelector("[data-project-load-more]");
   const tagCounts = new Map();
+  const initialVisible = 6;
+  const loadMoreCount = 3;
   let activeTag = "";
+  let visibleLimit = initialVisible;
 
   projects.forEach((project) => {
     project.querySelectorAll(".ai-index-tags li").forEach((item) => {
@@ -131,15 +136,21 @@ if (tagFilter) {
     menu.hidden = !open;
   }
 
-  function applyFilter(tag = "") {
+  function matchingProjects() {
+    return projects.filter((project) => {
+      const tags = [...project.querySelectorAll(".ai-index-tags li")].map((item) => item.textContent.trim());
+      return !activeTag || tags.includes(activeTag);
+    });
+  }
+
+  function applyFilter(tag = "", resetLimit = true) {
     activeTag = tag;
-    let visible = 0;
+    if (resetLimit) visibleLimit = initialVisible;
+    const matches = matchingProjects();
 
     projects.forEach((project) => {
-      const tags = [...project.querySelectorAll(".ai-index-tags li")].map((item) => item.textContent.trim());
-      const matches = !activeTag || tags.includes(activeTag);
-      project.hidden = !matches;
-      if (matches) visible += 1;
+      const matchIndex = matches.indexOf(project);
+      project.hidden = matchIndex === -1 || matchIndex >= visibleLimit;
     });
 
     options.querySelectorAll("button").forEach((button) => {
@@ -147,9 +158,11 @@ if (tagFilter) {
     });
     label.textContent = activeTag || "Filter";
     clear.hidden = !activeTag;
+    const visible = Math.min(visibleLimit, matches.length);
     status.textContent = activeTag
-      ? `${visible} ${visible === 1 ? "project" : "projects"} tagged ${activeTag}.`
-      : "";
+      ? `Showing ${visible} of ${matches.length} ${matches.length === 1 ? "project" : "projects"} tagged ${activeTag}.`
+      : `Showing ${visible} of ${matches.length} projects.`;
+    loadMoreContainer.hidden = visible >= matches.length;
     window.dispatchEvent(new Event("portfolio-filter"));
   }
 
@@ -189,7 +202,14 @@ if (tagFilter) {
       toggle.focus();
     }
   });
+  loadMore.addEventListener("click", () => {
+    const previousVisible = visibleLimit;
+    visibleLimit += loadMoreCount;
+    applyFilter(activeTag, false);
+    matchingProjects()[previousVisible]?.focus();
+  });
 
   tagFilter.hidden = false;
+  loadMoreContainer.hidden = false;
   applyFilter();
 }
