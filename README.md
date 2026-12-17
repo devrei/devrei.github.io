@@ -18,14 +18,14 @@ pipelines and AI tools. Update the counts in `index.html` when that set or a
 project's capabilities change:
 
 - Go: numcheck, Memory Arena, Hwatu Arena, Northstar.
-- TypeScript: numcheck, Memory Arena, Hwatu Arena, Hangul, Ring of Fire, Editorial Planner.
+- TypeScript: numcheck, Memory Arena, Hwatu Arena, Hangul, Community, Ring of Fire, Editorial Planner.
 - Python: Agent Toolbench, Ring of Fire, Appliance Usage.
 - Agents: Memory Arena, Hwatu Arena, Northstar, Agent Toolbench, Ring of Fire, Appliance Usage.
 - MCP: Memory Arena, Hwatu Arena, Agent Toolbench, Appliance Usage.
 - Evaluation: numcheck, Memory Arena, Hwatu Arena, Hangul.
 - Vision: Memory Arena.
 - Structured generation: Hwatu Arena (optional schema-constrained moves), Editorial Planner, Job Lens.
-- React: Memory Arena, Hwatu Arena, Hangul, Agent Toolbench, Ring of Fire, Editorial Planner.
+- React: Memory Arena, Hwatu Arena, Hangul, Agent Toolbench, Community, Ring of Fire, Editorial Planner.
 - HTMX: Northstar.
 - WebAssembly: Hwatu Arena, Ring of Fire.
 - DuckDB: Ring of Fire.
