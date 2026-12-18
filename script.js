@@ -47,7 +47,9 @@ if (siteTools && themeToggle) {
   const preference = savedTheme();
   setTheme(preference);
   themeToggle.addEventListener("click", () => {
-    setTheme(resolvedTheme() === "dark" ? "light" : "dark");
+    const nextTheme = resolvedTheme() === "dark" ? "light" : "dark";
+    setTheme(nextTheme);
+    showStatus(`${nextTheme === "dark" ? "Dark" : "Light"} theme on.`);
   });
   systemDark.addEventListener("change", () => {
     if (savedTheme() === "system") {
@@ -102,6 +104,7 @@ async function copyPlainText(text) {
   }
 
   const textarea = document.createElement("textarea");
+  const previousFocus = document.activeElement;
   textarea.value = text;
   textarea.setAttribute("readonly", "");
   textarea.style.position = "fixed";
@@ -110,6 +113,7 @@ async function copyPlainText(text) {
   textarea.select();
   const copied = document.execCommand("copy");
   textarea.remove();
+  previousFocus?.focus();
   if (!copied) throw new Error("Copy was not available");
 }
 
@@ -135,6 +139,8 @@ window.addEventListener("afterprint", clearPrintProject);
 document.querySelectorAll(".project-entry").forEach((project) => {
   const links = project.querySelector(".entry-links");
   if (!links) return;
+  const title = plainText(project.querySelector("h3"));
+  links.setAttribute("aria-label", `${title} links and actions`);
 
   const copy = document.createElement("button");
   copy.type = "button";
@@ -143,7 +149,7 @@ document.querySelectorAll(".project-entry").forEach((project) => {
   copy.addEventListener("click", async () => {
     try {
       await copyPlainText(projectSummary(project));
-      showStatus(`${plainText(project.querySelector("h3"))} summary copied as plain text.`);
+      showStatus(`${title} summary copied as plain text.`);
     } catch {
       showStatus("Copy is unavailable in this browser. Try selecting the project text instead.");
     }
@@ -172,7 +178,7 @@ if (carousel) {
   let activeIndex = 0;
   let timer;
   let paused = reduceMotion.matches;
-
+  let interactionPaused = false;
   function showSlide(index) {
     activeIndex = (index + slides.length) % slides.length;
 
@@ -203,7 +209,7 @@ if (carousel) {
 
   function startRotation() {
     stopRotation();
-    if (!paused && !reduceMotion.matches) {
+    if (!paused && !interactionPaused && !document.hidden) {
       timer = window.setInterval(() => showSlide(activeIndex + 1), interval);
     }
   }
@@ -220,8 +226,13 @@ if (carousel) {
   }
 
   function chooseSlide(index) {
-    showSlide(index);
     setPaused(true);
+    showSlide(index);
+  }
+
+  function setInteractionPaused(nextPaused) {
+    interactionPaused = nextPaused;
+    startRotation();
   }
 
   carousel.querySelector("[data-carousel-prev]").addEventListener("click", () => {
@@ -237,7 +248,16 @@ if (carousel) {
   });
 
   toggle.addEventListener("click", () => setPaused(!paused));
-  reduceMotion.addEventListener("change", () => setPaused(reduceMotion.matches));
+  reduceMotion.addEventListener("change", () => {
+    if (reduceMotion.matches) setPaused(true);
+  });
+  carousel.addEventListener("pointerenter", () => setInteractionPaused(true));
+  carousel.addEventListener("pointerleave", () => setInteractionPaused(false));
+  carousel.addEventListener("focusin", () => setInteractionPaused(true));
+  carousel.addEventListener("focusout", (event) => {
+    if (!carousel.contains(event.relatedTarget)) setInteractionPaused(false);
+  });
+  document.addEventListener("visibilitychange", startRotation);
 
   setPaused(paused);
 }

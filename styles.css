@@ -118,9 +118,13 @@ a {
   color: inherit;
 }
 
-a:focus-visible {
+:where(a, button):focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 4px;
+}
+
+button {
+  touch-action: manipulation;
 }
 
 .skip-link {
@@ -130,8 +134,8 @@ a:focus-visible {
   left: 0.75rem;
   padding: 0.65rem 0.9rem;
   border-radius: 0.35rem;
-  background: var(--text);
-  color: white;
+  background: var(--floating);
+  color: var(--text-inverse);
   transform: translateY(-200%);
 }
 
@@ -1406,7 +1410,30 @@ footer p {
   }
 
   .project-image-link img,
+  .hero-slide,
   .ai-index-grid a {
     transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .brand-mark,
+  .stack dd span,
+  .project-type,
+  .tags li,
+  .primary-link,
+  .secondary-link,
+  .theme-toggle,
+  .tool-button {
+    border-color: ButtonText;
+  }
+
+  .carousel-tabs button[aria-current="true"]::before {
+    background: Highlight;
+  }
+
+  .ai-callout,
+  .principle-grid article {
+    border-color: Highlight;
   }
 }
