@@ -13,8 +13,8 @@ The site is deployed by GitHub Pages from the `main` branch.
 
 ## Portfolio publishing tools
 
-- The Theme control supports the system preference plus explicit light and dark
-  modes. An explicit choice is saved in local storage.
+- The theme follows the system preference on first visit. The sun/moon toggle
+  switches to an explicit light or dark mode and saves that choice locally.
 - Print / PDF opens the browser print dialog with an ink-friendly full-portfolio
   layout. Each detailed project also gets its own Print project action.
 - Copy summary builds plain text from the existing project heading, description

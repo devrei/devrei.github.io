@@ -1,5 +1,5 @@
 const siteTools = document.querySelector("[data-site-tools]");
-const themeSelect = document.querySelector("[data-theme-select]");
+const themeToggle = document.querySelector("[data-theme-toggle]");
 const themeColor = document.querySelector("[data-theme-color]");
 const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
 
@@ -20,6 +20,17 @@ function syncThemeColor(preference = savedTheme()) {
   if (themeColor) themeColor.content = resolvedTheme(preference) === "dark" ? "#111315" : "#f6f7f9";
 }
 
+function syncThemeToggle(preference = savedTheme()) {
+  if (!themeToggle) return;
+  const nextTheme = resolvedTheme(preference) === "dark" ? "light" : "dark";
+  const label = `Switch to ${nextTheme} theme`;
+  themeToggle.setAttribute("aria-label", label);
+  themeToggle.title = label;
+  themeToggle.querySelectorAll("[data-theme-icon]").forEach((icon) => {
+    icon.hidden = icon.dataset.themeIcon !== nextTheme;
+  });
+}
+
 function setTheme(preference) {
   document.documentElement.dataset.theme = preference;
   try {
@@ -29,15 +40,20 @@ function setTheme(preference) {
     // The theme still applies for this page when storage is unavailable.
   }
   syncThemeColor(preference);
+  syncThemeToggle(preference);
 }
 
-if (siteTools && themeSelect) {
+if (siteTools && themeToggle) {
   const preference = savedTheme();
-  themeSelect.value = preference;
   setTheme(preference);
-  themeSelect.addEventListener("change", () => setTheme(themeSelect.value));
+  themeToggle.addEventListener("click", () => {
+    setTheme(resolvedTheme() === "dark" ? "light" : "dark");
+  });
   systemDark.addEventListener("change", () => {
-    if (savedTheme() === "system") syncThemeColor("system");
+    if (savedTheme() === "system") {
+      syncThemeColor("system");
+      syncThemeToggle("system");
+    }
   });
   siteTools.hidden = false;
 } else {

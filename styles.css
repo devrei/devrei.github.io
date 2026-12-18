@@ -198,16 +198,7 @@ footer {
   display: none;
 }
 
-.theme-control {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: var(--muted);
-  font-size: 0.78rem;
-  font-weight: 750;
-}
-
-.theme-control select,
+.theme-toggle,
 .tool-button {
   min-height: 2.35rem;
   border: 1px solid var(--line);
@@ -217,8 +208,16 @@ footer {
   font: inherit;
 }
 
-.theme-control select {
-  padding: 0.35rem 1.8rem 0.35rem 0.7rem;
+.theme-toggle {
+  display: inline-grid;
+  width: 2.35rem;
+  padding: 0;
+  place-items: center;
+  cursor: pointer;
+}
+
+.theme-toggle svg[hidden] {
+  display: none;
 }
 
 .tool-button {
@@ -228,12 +227,12 @@ footer {
   cursor: pointer;
 }
 
-.theme-control select:hover,
+.theme-toggle:hover,
 .tool-button:hover {
   border-color: var(--accent);
 }
 
-.theme-control select:focus-visible,
+.theme-toggle:focus-visible,
 .tool-button:focus-visible {
   outline: 3px solid var(--accent-shadow);
   outline-offset: 2px;
@@ -1082,7 +1081,7 @@ footer p {
 
   .site-tools {
     flex-wrap: wrap;
-    justify-content: space-between;
+    justify-content: flex-end;
     width: 100%;
   }
 
