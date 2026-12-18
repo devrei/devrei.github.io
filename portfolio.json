@@ -7,6 +7,13 @@
     "title": "Devrei — Selected work",
     "description": "Selected data products and browser-based AI work by Devrei.",
     "socialDescription": "Data-rich web experiences and browser-based AI tools with visible evidence.",
+    "socialImage": {
+      "url": "https://devrei.github.io/assets/numcheck.png",
+      "alt": "Devrei portfolio project showing an inspectable AI answer-checking interface",
+      "width": 1440,
+      "height": 1000,
+      "type": "image/png"
+    },
     "navigation": [
       {
         "label": "Selected work",

@@ -129,6 +129,32 @@ function printProject(project) {
   window.requestAnimationFrame(() => window.print());
 }
 
+document.querySelector("[data-share-site]")?.addEventListener("click", async (event) => {
+  const button = event.currentTarget;
+  const share = {
+    title: button.dataset.shareTitle,
+    text: button.dataset.shareText,
+    url: button.dataset.shareUrl,
+  };
+
+  if (navigator.share) {
+    try {
+      await navigator.share(share);
+      showStatus("Portfolio shared.");
+      return;
+    } catch (error) {
+      if (error?.name === "AbortError") return;
+    }
+  }
+
+  try {
+    await copyPlainText(share.url);
+    showStatus("Portfolio link copied.");
+  } catch {
+    showStatus("Sharing is unavailable in this browser.");
+  }
+});
+
 document.querySelector("[data-print-all]")?.addEventListener("click", () => {
   clearPrintProject();
   window.print();

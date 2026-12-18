@@ -65,6 +65,15 @@ ${data.site.navigation.map((item) => `          <a href="${attribute(item.url)}"
               <path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/>
             </svg>
           </button>
+          <button class="tool-button" type="button" data-share-site data-share-title="${attribute(data.site.title)}" data-share-text="${attribute(data.site.socialDescription)}" data-share-url="${attribute(data.site.url)}">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16">
+              <circle cx="18" cy="5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/>
+              <circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/>
+              <circle cx="18" cy="19" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="m8.2 10.8 7.6-4.5m-7.6 6.9 7.6 4.5" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span>Share</span>
+          </button>
           <button class="tool-button" type="button" data-print-all>Print / PDF</button>
         </div>
       </div>
@@ -248,6 +257,9 @@ function validate(data) {
   const projects = data.work?.projects ?? [];
   const ids = projects.map((project) => project.id);
   if (data.version !== 1) throw new Error(`Unsupported portfolio version: ${data.version}`);
+  if (!data.site.socialImage?.url || !data.site.socialImage?.alt) {
+    throw new Error("Site social image metadata is required");
+  }
   if (new Set(ids).size !== ids.length) throw new Error("Project ids must be unique");
   if (projects.some((project) => !project.name || !project.summary || !project.index)) {
     throw new Error("Every project needs a name, summary and index entry");
@@ -279,6 +291,11 @@ const replacements = {
   "{{CANONICAL_URL}}": attribute(portfolio.site.url),
   "{{TITLE}}": text(portfolio.site.title),
   "{{SOCIAL_DESCRIPTION}}": attribute(portfolio.site.socialDescription),
+  "{{SOCIAL_IMAGE_URL}}": attribute(portfolio.site.socialImage.url),
+  "{{SOCIAL_IMAGE_ALT}}": attribute(portfolio.site.socialImage.alt),
+  "{{SOCIAL_IMAGE_WIDTH}}": String(Number(portfolio.site.socialImage.width)),
+  "{{SOCIAL_IMAGE_HEIGHT}}": String(Number(portfolio.site.socialImage.height)),
+  "{{SOCIAL_IMAGE_TYPE}}": attribute(portfolio.site.socialImage.type),
   "{{BODY}}": renderBody(portfolio),
 };
 
