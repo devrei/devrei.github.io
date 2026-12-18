@@ -1,0 +1,943 @@
+{
+  "version": 1,
+  "site": {
+    "name": "Devrei",
+    "url": "https://devrei.github.io/",
+    "repository": "https://github.com/devrei/devrei.github.io",
+    "title": "Devrei — Selected work",
+    "description": "Selected data products and browser-based AI work by Devrei.",
+    "navigation": [
+      {
+        "label": "Selected work",
+        "url": "#work"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/devrei"
+      }
+    ]
+  },
+  "hero": {
+    "eyebrow": "Selected portfolio",
+    "title": "AI systems, made inspectable.",
+    "summary": "I build agents, evaluations and data-rich web experiences that keep their evidence visible—from multimodal benchmarks and MCP tools to checked, browser-based AI workflows.",
+    "capabilities": [
+      {
+        "label": "Build with",
+        "items": [
+          {
+            "name": "Go",
+            "count": 4
+          },
+          {
+            "name": "TypeScript",
+            "count": 7
+          },
+          {
+            "name": "Python",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "label": "AI systems",
+        "items": [
+          {
+            "name": "Agents",
+            "count": 7
+          },
+          {
+            "name": "MCP",
+            "count": 4
+          },
+          {
+            "name": "Evaluation",
+            "count": 4
+          },
+          {
+            "name": "Vision",
+            "count": 1
+          },
+          {
+            "name": "Structured generation",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "label": "Ship on",
+        "items": [
+          {
+            "name": "React",
+            "count": 7
+          },
+          {
+            "name": "HTMX",
+            "count": 1
+          },
+          {
+            "name": "WebAssembly",
+            "count": 2
+          },
+          {
+            "name": "DuckDB",
+            "count": 1
+          },
+          {
+            "name": "Desktop",
+            "count": 2
+          }
+        ]
+      }
+    ],
+    "countNote": "Counts refer to the twelve projects in Selected work."
+  },
+  "featured": {
+    "label": "Featured projects",
+    "projectIds": [
+      "numcheck",
+      "memory",
+      "hwatu",
+      "hangul",
+      "agent-toolbench",
+      "tarot",
+      "northstar",
+      "editorial",
+      "ring",
+      "appliance",
+      "job-lens"
+    ]
+  },
+  "aiIndex": {
+    "eyebrow": "AI systems at a glance",
+    "title": "Projects with distinct AI patterns",
+    "summary": "Each project gives AI a different job, with checks and human review suited to the work."
+  },
+  "work": {
+    "eyebrow": "Selected work",
+    "title": "The projects behind the patterns.",
+    "projects": [
+      {
+        "id": "numcheck",
+        "order": 1,
+        "name": "numcheck",
+        "eyebrow": "Lead project · Open-source AI evaluation",
+        "links": [
+          {
+            "label": "Playground",
+            "url": "https://devrei.github.io/numcheck/"
+          },
+          {
+            "label": "GitHub repository",
+            "url": "https://github.com/devrei/numcheck"
+          }
+        ],
+        "type": "Groundedness check · Go and TypeScript",
+        "headline": "Did that number come from the tool, or from the model?",
+        "summary": "A library that reads every number in an AI answer and traces it back to the tool results the model was given. Each number is marked found, derived, near or not found, with how sure the match is, and the playground draws a line from each one to the value it came from.",
+        "aiEngineering": "A deterministic alternative to LLM-as-judge groundedness scoring: the same answer always gets the same marks, with an explanation and a confidence for each. Not every number is a quantity, so it tells a price from an order code from a date, and compares each only in ways that fit: codes as codes, dates and times through ISO 8601. It handles rounding, unit conversions, derived values such as 1.43 kWh × 33p, and numbers and dates in 44 languages, from Tagalog to Thai. The Go and TypeScript versions pass one shared set of test cases.",
+        "tags": [
+          "Evaluation",
+          "Groundedness",
+          "Go",
+          "TypeScript",
+          "Multilingual",
+          "Open source"
+        ],
+        "image": {
+          "src": "/assets/numcheck.png",
+          "alt": "numcheck playground marking each number in an AI answer, with a sum the answer gets wrong: $171 × 2 = $402",
+          "width": 1440,
+          "height": 1000,
+          "url": "https://devrei.github.io/numcheck/",
+          "linkLabel": "Open the numcheck playground"
+        },
+        "index": {
+          "title": "Answer checking without an AI judge",
+          "summary": "Every number in an answer traced to the tool results, in Go and TypeScript.",
+          "tags": [
+            "Evaluation",
+            "Groundedness",
+            "Go",
+            "TypeScript",
+            "Multilingual"
+          ],
+          "image": {
+            "src": "/assets/numcheck.png",
+            "alt": "",
+            "width": 1440,
+            "height": 1000
+          }
+        },
+        "featured": {
+          "order": 1,
+          "url": "https://devrei.github.io/numcheck/",
+          "caption": "Every number traced back to its source—without an AI judge.",
+          "linkLabel": "Open the numcheck playground",
+          "image": {
+            "src": "/assets/numcheck.png",
+            "alt": "numcheck playground marking each number in an AI answer, with a sum the answer gets wrong: $171 × 2 = $402",
+            "width": 1440,
+            "height": 1000
+          }
+        }
+      },
+      {
+        "id": "memory",
+        "order": 2,
+        "name": "Memory Arena",
+        "eyebrow": "AI evaluation · Vision agents",
+        "links": [
+          {
+            "label": "Live demo",
+            "url": "https://devrei.github.io/memory-arena/"
+          },
+          {
+            "label": "GitHub repository",
+            "url": "https://github.com/devrei/memory-arena"
+          }
+        ],
+        "type": "Vision · Memory · Strategy",
+        "headline": "Not just who wins. Why each turn went wrong.",
+        "summary": "An observable AI evaluation built around a card-matching game. The engine keeps the answer key while agents receive only vision descriptions, producing deterministic replays that separate perception, memory and strategy failures.",
+        "aiEngineering": "Roboflow Workflow Evals compare Florence-2 captions with CLIP embeddings on 22 known card pairs. Full games then attribute wasted turns to vision, memory or strategy, while checked MCP tools let external agents play without seeing the answer key. An optional LangChain player records local analytics and can opt in to LangSmith tracing.",
+        "tags": [
+          "Roboflow Evals",
+          "Failure analysis",
+          "Go",
+          "React Router",
+          "Vision models",
+          "Ollama",
+          "MCP",
+          "LangChain",
+          "LangSmith"
+        ],
+        "image": {
+          "src": "/assets/memory-arena.png",
+          "alt": "Memory Arena evaluation showing a vision agent matching dog cards on a numbered board",
+          "width": 1200,
+          "height": 630,
+          "url": "https://devrei.github.io/memory-arena/",
+          "linkLabel": "Open the Memory Arena live demo"
+        },
+        "index": {
+          "title": "Multimodal evaluation",
+          "summary": "Roboflow Workflow Evals, MCP players and vision, memory and strategy failure analysis.",
+          "tags": [
+            "Roboflow Evals",
+            "Vision",
+            "Go",
+            "React Router",
+            "MCP",
+            "LangChain",
+            "LangSmith"
+          ],
+          "image": {
+            "src": "/assets/memory-arena.png",
+            "alt": "",
+            "width": 1200,
+            "height": 630
+          }
+        },
+        "featured": {
+          "order": 2,
+          "url": "https://devrei.github.io/memory-arena/",
+          "caption": "A multimodal evaluation that separates vision, memory and strategy failures.",
+          "linkLabel": "Open the Memory Arena live demo",
+          "background": "#f4f0e8",
+          "image": {
+            "src": "/assets/memory-arena.png",
+            "alt": "Memory Arena evaluation showing a vision agent matching dog cards on a numbered board",
+            "width": 1200,
+            "height": 630
+          }
+        }
+      },
+      {
+        "id": "hwatu",
+        "order": 3,
+        "name": "Hwatu Arena",
+        "eyebrow": "Multi-agent system · Evaluation",
+        "links": [
+          {
+            "label": "Live demo",
+            "url": "https://devrei.github.io/hwatu-ai/en/"
+          },
+          {
+            "label": "GitHub repository",
+            "url": "https://github.com/devrei/hwatu-ai"
+          }
+        ],
+        "type": "Agent system · Evaluation",
+        "headline": "Agents play, explain, predict—and get checked.",
+        "summary": "One language model plays seven personalities that choose to play, commentate or watch. Code validates roles, legal moves, bilingual commentary and forecasts; recorded games expose every decision, correction and tool call in a replay viewer.",
+        "aiEngineering": "Multi-agent orchestration, function calling and MCP sit behind a deterministic Go referee. Tools reveal only what each player may know, while replay verification and scored forecasts make agent behavior inspectable and measurable.",
+        "tags": [
+          "Multi-agent",
+          "Tool calling",
+          "Go",
+          "Next.js",
+          "Ollama",
+          "MCP",
+          "WebAssembly"
+        ],
+        "image": {
+          "src": "/assets/hwatu-ai.png",
+          "alt": "Hwatu Arena showing AI agents playing Go-Stop with commentary and predictions",
+          "width": 1440,
+          "height": 1000,
+          "url": "https://devrei.github.io/hwatu-ai/en/",
+          "linkLabel": "Open the Hwatu Arena live demo"
+        },
+        "index": {
+          "title": "Multi-agent orchestration",
+          "summary": "Seven roles, checked tool calls, MCP gameplay and replay-based evaluation.",
+          "tags": [
+            "Multi-agent",
+            "Tool calling",
+            "Go",
+            "Next.js",
+            "MCP"
+          ],
+          "image": {
+            "src": "/assets/hwatu-ai.png",
+            "alt": "",
+            "width": 1440,
+            "height": 1000
+          }
+        },
+        "featured": {
+          "order": 3,
+          "url": "https://devrei.github.io/hwatu-ai/en/",
+          "caption": "Seven agent roles, checked decisions and replay-based evaluation.",
+          "linkLabel": "Open the Hwatu Arena live demo",
+          "background": "#0c0c0d",
+          "image": {
+            "src": "/assets/hwatu-ai.png",
+            "alt": "Hwatu Arena showing AI agents playing Go-Stop with commentary and predictions",
+            "width": 1440,
+            "height": 1000
+          }
+        }
+      },
+      {
+        "id": "hangul",
+        "order": 4,
+        "name": "Hangul",
+        "eyebrow": "Learning site · AI benchmark",
+        "links": [
+          {
+            "label": "AI results",
+            "url": "https://devrei.github.io/hangul/ai/"
+          },
+          {
+            "label": "Live site",
+            "url": "https://devrei.github.io/hangul/"
+          },
+          {
+            "label": "GitHub repository",
+            "url": "https://github.com/devrei/hangul"
+          }
+        ],
+        "type": "Korean letters · Five languages",
+        "headline": "Can AI spell Korean? Words, mostly. Letters, barely.",
+        "summary": "A site that teaches Hangul by showing how letters stack into syllable blocks, with lessons in five languages and a builder that snaps letters into place. Its AI page tests a language model on the same letters, and visitors can take the same test and compare. The front end is plain modern CSS: cascade layers, scoped styles, container queries and view transitions.",
+        "aiEngineering": "An open model, gpt-oss:20b run locally, answered 180 letter questions and 44 spelling questions, each spelling answer sourced from the National Institute of Korean Language. Code grades every answer against a fixed key, with no AI judge. It spelled 77% of everyday words right but only 39% of letter questions: 66% on blocks from common words, 6% on rare blocks built by the same rule. Every figure is counted from the recorded runs when the site is built. One model so far: a first result, not a verdict.",
+        "tags": [
+          "Evaluation",
+          "Benchmark",
+          "Local models",
+          "Next.js",
+          "Modern CSS",
+          "Five languages"
+        ],
+        "image": {
+          "src": "/assets/hangul.png",
+          "alt": "Hangul AI results page: Can AI spell Korean? 77% on everyday spelling, 39% on letters inside blocks, 6% on letters of rare blocks",
+          "width": 1440,
+          "height": 1000,
+          "url": "https://devrei.github.io/hangul/ai/",
+          "linkLabel": "Open the Hangul AI results page"
+        },
+        "index": {
+          "title": "A benchmark that finds a blind spot",
+          "summary": "Code-graded runs: 66% on everyday Korean blocks, 6% on rare ones, and a quiz to beat the model.",
+          "tags": [
+            "Evaluation",
+            "Benchmark",
+            "Local models",
+            "Next.js",
+            "Five languages"
+          ],
+          "image": {
+            "src": "/assets/hangul.png",
+            "alt": "",
+            "width": 1440,
+            "height": 1000
+          }
+        },
+        "featured": {
+          "order": 4,
+          "url": "https://devrei.github.io/hangul/ai/",
+          "caption": "A code-graded benchmark that asks whether AI can spell Korean.",
+          "linkLabel": "Open the Hangul AI results page",
+          "image": {
+            "src": "/assets/hangul.png",
+            "alt": "Hangul AI results page: Can AI spell Korean? 77% on everyday spelling, 39% on letters inside blocks, 6% on letters of rare blocks",
+            "width": 1440,
+            "height": 1000
+          }
+        }
+      },
+      {
+        "id": "agent-toolbench",
+        "order": 5,
+        "name": "Agent Toolbench",
+        "eyebrow": "Agent workflow · Observable execution",
+        "links": [
+          {
+            "label": "Live demo",
+            "url": "https://devrei.github.io/agent-workflow/"
+          },
+          {
+            "label": "GitHub repository",
+            "url": "https://github.com/devrei/agent-workflow"
+          }
+        ],
+        "type": "LangGraph · MCP · Local models",
+        "headline": "Every agent step, visible while it runs.",
+        "summary": "A document assistant and translator built around ten fictional business branches. Ask by text or voice, inspect the source profiles, and follow retrieval, generation, translation and speech as separate workflow steps instead of waiting behind a chat spinner.",
+        "aiEngineering": "A Next.js interface consumes streamed events from a FastAPI and LangGraph backend. The graph calls one bounded, read-only MCP document tool before Ollama generates an answer; the model does not choose arbitrary tools. Typed payload limits, concurrency controls, explicit error branches and local or hosted inference keep the system's boundaries visible.",
+        "tags": [
+          "LangGraph",
+          "MCP",
+          "Ollama",
+          "FastAPI",
+          "Next.js",
+          "Python",
+          "Voice",
+          "Streaming"
+        ],
+        "image": {
+          "src": "/assets/agent-toolbench.svg",
+          "alt": "Agent Toolbench showing an observable LangGraph, MCP and Ollama workflow",
+          "width": 1440,
+          "height": 1000,
+          "url": "https://devrei.github.io/agent-workflow/",
+          "linkLabel": "Open the Agent Toolbench live demo"
+        },
+        "index": {
+          "title": "Observable agent workflow",
+          "summary": "LangGraph streams every MCP, model, translation and speech step into an inspectable interface.",
+          "tags": [
+            "LangGraph",
+            "MCP",
+            "Ollama",
+            "Next.js",
+            "FastAPI"
+          ],
+          "image": {
+            "src": "/assets/agent-toolbench.svg",
+            "alt": "",
+            "width": 1440,
+            "height": 1000
+          }
+        },
+        "featured": {
+          "order": 5,
+          "url": "https://devrei.github.io/agent-workflow/",
+          "caption": "Every orchestration step visible, from MCP retrieval to the model response.",
+          "linkLabel": "Open the Agent Toolbench live demo",
+          "background": "#f5f7f3",
+          "image": {
+            "src": "/assets/agent-toolbench.svg",
+            "alt": "Agent Toolbench showing an observable LangGraph, MCP and Ollama workflow",
+            "width": 1440,
+            "height": 1000
+          }
+        }
+      },
+      {
+        "id": "tarot",
+        "order": 6,
+        "name": "Tarot Reading",
+        "eyebrow": "Agentic software delivery · People hold the gates",
+        "links": [
+          {
+            "label": "Live demo",
+            "url": "https://tarot-reading-practice.vercel.app/"
+          },
+          {
+            "label": "How it's built",
+            "url": "https://tarot-reading-practice.vercel.app/agents.html"
+          },
+          {
+            "label": "GitHub repository",
+            "url": "https://github.com/devrei/tarot-reading"
+          }
+        ],
+        "type": "Ollama Cloud · GitHub Actions · Node.js",
+        "headline": "A live app, changed by an AI agent team.",
+        "summary": "A tarot reader for reflection and entertainment, with eight reader tones. New tones, a new colour scheme and the site's own \"How it's built\" page were planned, written and first reviewed by agents. That page shows every agent task with its models, steps and tokens, including a request the planner refused as unsafe, and lists what went wrong while the team was built.",
+        "aiEngineering": "A planner reads a GitHub issue and posts a plan; nothing is built until a person approves it. The coder works through six sandboxed tools that cannot change protected files such as the safety tests. Automated checks cap the change's size, require a test change and scan for secrets. A reviewer on a different model family then checks the change against written review rules, with at most two rounds. A person merges, and Vercel puts it live.",
+        "tags": [
+          "Multi-agent",
+          "Code review",
+          "Guardrails",
+          "Ollama",
+          "GitHub Actions",
+          "Node.js",
+          "JavaScript"
+        ],
+        "image": {
+          "src": "/assets/tarot-reading.png",
+          "alt": "The Tarot Reading agent record: 8 tasks, 7 merged, 1 refused, with models, steps and tokens per task",
+          "width": 1440,
+          "height": 1000,
+          "url": "https://tarot-reading-practice.vercel.app/agents.html",
+          "linkLabel": "Open the Tarot Reading How it's built page"
+        },
+        "index": {
+          "title": "An agent team that ships to a live site",
+          "summary": "Planner, coder and a reviewer on a different model change the app from GitHub issues; a person approves each plan and merge.",
+          "tags": [
+            "Multi-agent",
+            "Code review",
+            "Guardrails",
+            "Ollama",
+            "GitHub Actions"
+          ],
+          "image": {
+            "src": "/assets/tarot-reading.png",
+            "alt": "",
+            "width": 1440,
+            "height": 1000
+          }
+        },
+        "featured": {
+          "order": 6,
+          "url": "https://tarot-reading-practice.vercel.app/agents.html",
+          "caption": "An agent team plans, writes and reviews changes; a person approves each plan and merge.",
+          "linkLabel": "Open the Tarot Reading How it's built page",
+          "background": "#121a2b",
+          "image": {
+            "src": "/assets/tarot-reading.png",
+            "alt": "The Tarot Reading agent record: 8 tasks, 7 merged, 1 refused, with models, steps and tokens per task",
+            "width": 1440,
+            "height": 1000
+          }
+        }
+      },
+      {
+        "id": "community",
+        "order": 7,
+        "name": "Community",
+        "eyebrow": "Community platform · Full-stack product engineering",
+        "links": [
+          {
+            "label": "Live demo",
+            "url": "https://community-app-qtm2.onrender.com/"
+          },
+          {
+            "label": "GitHub repository",
+            "url": "https://github.com/devrei/community-app"
+          }
+        ],
+        "type": "Discussions · Events · Learning · Six languages",
+        "headline": "A community product where conversations lead to participation.",
+        "summary": "A responsive, server-rendered community demo that brings product discussions, events and learning into one workspace. Visitors can ask questions, reply, RSVP, complete lessons and explore temporary profile progress across English, Mexican Spanish, Arabic, Korean, Tagalog and Hindi. Browser-isolated workspaces keep each demo session independent without pretending to provide real accounts.",
+        "aiEngineering": "Optional local assistance answers product questions from a bounded set of synthetic guides and links the sources it used. Deterministic matching suggests related events and classes separately. The model cannot publish or take actions, and the complete community experience remains useful without it.",
+        "tags": [
+          "React Router",
+          "TypeScript",
+          "Server rendering",
+          "Accessibility",
+          "Localization",
+          "Playwright",
+          "Ollama"
+        ],
+        "image": {
+          "src": "/assets/community.png",
+          "alt": "Community conversation feed with seeded discussions, topic filters and sample member profiles",
+          "width": 1440,
+          "height": 1016,
+          "url": "https://community-app-qtm2.onrender.com/",
+          "linkLabel": "Open the Community live demo"
+        },
+        "index": {
+          "title": "Full-stack community product",
+          "summary": "Discussions, events and learning across six languages, with optional source-linked product assistance.",
+          "tags": [
+            "Product engineering",
+            "React Router",
+            "TypeScript",
+            "Accessibility",
+            "Localization",
+            "Ollama"
+          ],
+          "image": {
+            "src": "/assets/community.png",
+            "alt": "",
+            "width": 1440,
+            "height": 1016
+          }
+        }
+      },
+      {
+        "id": "northstar",
+        "order": 8,
+        "name": "Northstar Service Desk",
+        "eyebrow": "Service operations · Human-in-the-loop AI",
+        "links": [
+          {
+            "label": "GitHub repository",
+            "url": "https://github.com/devrei/it-support-workflow"
+          }
+        ],
+        "type": "Support workflow · Human approval",
+        "headline": "AI can recommend. The workflow stays in control.",
+        "summary": "A synthetic help desk that turns structured intake into service levels, queues and response targets, then gives agents a real workspace for reviewing evidence, approvals and audit history. Requesters, agents and reviewers each get a purpose-built view.",
+        "aiEngineering": "A browser-only assistant can retrieve cited support guidance and inspect mock account or device state through three allowlisted, read-only tools. Go validates every request and keeps routing, permissions, human approval and audit events outside the model. Visitor-supplied provider keys never reach the application server. A separate LangChain CLI example can opt in to LangSmith tracing.",
+        "tags": [
+          "Human-in-the-loop",
+          "Tool calling",
+          "Retrieval",
+          "Go",
+          "templ",
+          "HTMX",
+          "SQLite",
+          "LangChain",
+          "LangSmith"
+        ],
+        "image": {
+          "src": "/assets/northstar-service-desk.webp",
+          "alt": "Northstar Service Desk agent workspace with a ticket queue, selected request, proposed action and ticket details",
+          "width": 1500,
+          "height": 878,
+          "url": "https://github.com/devrei/it-support-workflow",
+          "linkLabel": "Open the Northstar Service Desk GitHub repository"
+        },
+        "index": {
+          "title": "Human-in-the-loop support",
+          "summary": "Grounded assistance, bounded tools and approval-gated actions in a real service workflow.",
+          "tags": [
+            "Human-in-loop",
+            "Retrieval",
+            "Go",
+            "HTMX",
+            "SQLite",
+            "LangChain",
+            "LangSmith"
+          ],
+          "image": {
+            "src": "/assets/northstar-service-desk.webp",
+            "alt": "",
+            "width": 1500,
+            "height": 878
+          }
+        },
+        "featured": {
+          "order": 7,
+          "url": "https://github.com/devrei/it-support-workflow",
+          "caption": "Grounded support answers, with actions that wait for a person’s approval.",
+          "linkLabel": "Open the Northstar Service Desk GitHub repository",
+          "background": "#ffffff",
+          "image": {
+            "src": "/assets/northstar-service-desk.webp",
+            "alt": "Northstar Service Desk agent workspace with a ticket queue, selected request, proposed action and ticket details",
+            "width": 1500,
+            "height": 878
+          }
+        }
+      },
+      {
+        "id": "editorial",
+        "order": 9,
+        "name": "Editorial Planner",
+        "eyebrow": "Editorial workflow · Local models",
+        "links": [
+          {
+            "label": "GitHub repository",
+            "url": "https://github.com/devrei/editorial-planner"
+          }
+        ],
+        "type": "Local LLM · Human review · Eight languages",
+        "headline": "A local model drafts. An editor decides.",
+        "summary": "A browser and macOS desktop workspace for planning articles. Write a short style guide, generate up to 50 drafts with a model running on your own computer, then review and schedule them. Browser drafts stay in IndexedDB; the desktop version uses Markdown files in a folder you choose. Nothing is published or sent.",
+        "aiEngineering": "Draft generation and translation previews call local Ollama using a JSON schema for each response. The browser connects directly; the desktop app uses a local-only bridge. Every reply is type-checked before it is saved, and a translation must return the same number of blocks as its source. Drafts are generated one at a time and saved as each finishes, so a long batch can be stopped without losing work. Research notes are flagged as claims to verify, and the model's scores are labeled as its own estimates.",
+        "tags": [
+          "Structured output",
+          "Local models",
+          "Ollama",
+          "React",
+          "TypeScript",
+          "IndexedDB",
+          "Electron",
+          "Markdown"
+        ],
+        "image": {
+          "src": "/assets/editorial-planner.png",
+          "alt": "Editorial Planner Review drafts screen with a list of generated drafts beside an editable article and its search result preview",
+          "width": 1440,
+          "height": 1000,
+          "url": "https://github.com/devrei/editorial-planner",
+          "linkLabel": "Open the Editorial Planner GitHub repository"
+        },
+        "index": {
+          "title": "Schema-checked drafting with a local model",
+          "summary": "Ollama drafts and translations checked against JSON schemas, then reviewed and scheduled by a person.",
+          "tags": [
+            "Structured output",
+            "Ollama",
+            "React",
+            "IndexedDB",
+            "Electron"
+          ],
+          "image": {
+            "src": "/assets/editorial-planner.png",
+            "alt": "",
+            "width": 1440,
+            "height": 1000
+          }
+        },
+        "featured": {
+          "order": 8,
+          "url": "https://github.com/devrei/editorial-planner",
+          "caption": "A local model drafts articles; an editor reviews and schedules them.",
+          "linkLabel": "Open the Editorial Planner GitHub repository",
+          "image": {
+            "src": "/assets/editorial-planner.png",
+            "alt": "Editorial Planner Review drafts screen with a list of generated drafts beside an editable article and its search result preview",
+            "width": 1440,
+            "height": 1000
+          }
+        }
+      },
+      {
+        "id": "ring",
+        "order": 10,
+        "name": "Ring of Fire",
+        "eyebrow": "Data product · Browser AI",
+        "links": [
+          {
+            "label": "Live demo",
+            "url": "https://devrei.github.io/ring-of-fire/"
+          },
+          {
+            "label": "GitHub repository",
+            "url": "https://github.com/devrei/ring-of-fire"
+          }
+        ],
+        "type": "Earthquake data · Six languages",
+        "headline": "Explore earthquakes without a server.",
+        "summary": "A multilingual explorer built from the USGS earthquake catalogue. Filter events in a feed or map, study calendars and charts, open country views, export results, and optionally ask a browser-only AI agent questions about the data.",
+        "aiEngineering": "The agent can count events, find the strongest earthquakes, inspect NOAA impact data and update the active view through four constrained tools. Arguments are checked, calculations stay in DuckDB-WASM and the model never writes arbitrary SQL.",
+        "tags": [
+          "Tool calling",
+          "Guardrails",
+          "Next.js",
+          "TypeScript",
+          "DuckDB-WASM",
+          "MapLibre",
+          "USGS data"
+        ],
+        "image": {
+          "src": "/assets/ring-of-fire.png",
+          "alt": "Ring of Fire landing page with a bold invitation to explore earthquakes beside a Pacific coastline",
+          "width": 1440,
+          "height": 1000,
+          "url": "https://devrei.github.io/ring-of-fire/",
+          "linkLabel": "Open the Ring of Fire live demo"
+        },
+        "index": {
+          "title": "Guarded data agent",
+          "summary": "Browser-only tool calling grounded in checked USGS and NOAA queries.",
+          "tags": [
+            "Tool calling",
+            "Guardrails",
+            "Next.js",
+            "DuckDB-WASM",
+            "MapLibre"
+          ],
+          "image": {
+            "src": "/assets/ring-of-fire.png",
+            "alt": "",
+            "width": 1440,
+            "height": 1000
+          }
+        },
+        "featured": {
+          "order": 9,
+          "url": "https://devrei.github.io/ring-of-fire/",
+          "caption": "A browser data agent grounded in checked USGS and NOAA queries.",
+          "linkLabel": "Open the Ring of Fire live demo",
+          "image": {
+            "src": "/assets/ring-of-fire.png",
+            "alt": "Ring of Fire landing page with a bold invitation to explore earthquakes beside a Pacific coastline",
+            "width": 1440,
+            "height": 1000
+          }
+        }
+      },
+      {
+        "id": "appliance",
+        "order": 11,
+        "name": "Appliance Usage",
+        "eyebrow": "Applied analytics · Browser AI",
+        "links": [
+          {
+            "label": "Live demo",
+            "url": "https://devrei.github.io/appliance-usage/"
+          },
+          {
+            "label": "GitHub repository",
+            "url": "https://github.com/devrei/appliance-usage"
+          }
+        ],
+        "type": "Real readings · Offline first",
+        "headline": "From eight-second readings to decisions people can use.",
+        "summary": "Two years of household electricity readings become interactive reports for homeowners and energy suppliers. Explore appliance costs, comparisons and day replays, then optionally ask a browser AI or MCP client questions grounded in the same data.",
+        "aiEngineering": "A browser agent and local MCP server expose seven validated tools over real measurements. Anthropic, OpenAI, OpenRouter and Ollama can use the same grounded data, and every lookup is shown so a person can inspect how an answer was produced.",
+        "tags": [
+          "Grounded agents",
+          "Local models",
+          "Python",
+          "JavaScript",
+          "Browser AI",
+          "MCP",
+          "REFIT data"
+        ],
+        "image": {
+          "src": "/assets/appliance-usage.png",
+          "alt": "Appliance Usage replaying a real home's day on a 24-hour dial with a live appliance history",
+          "width": 1400,
+          "height": 1000,
+          "url": "https://devrei.github.io/appliance-usage/",
+          "linkLabel": "Open the Appliance Usage live demo"
+        },
+        "index": {
+          "title": "Grounded agents and MCP",
+          "summary": "Seven transparent data tools for hosted models, local Ollama and MCP clients.",
+          "tags": [
+            "Grounded agents",
+            "Local models",
+            "Python",
+            "JavaScript",
+            "MCP"
+          ],
+          "image": {
+            "src": "/assets/appliance-usage.png",
+            "alt": "",
+            "width": 1400,
+            "height": 1000
+          }
+        },
+        "featured": {
+          "order": 10,
+          "url": "https://devrei.github.io/appliance-usage/",
+          "caption": "Real household readings, with AI answers grounded in the same data.",
+          "linkLabel": "Open the Appliance Usage live demo",
+          "image": {
+            "src": "/assets/appliance-usage.png",
+            "alt": "Appliance Usage replaying a real home's day on a 24-hour dial with a live appliance history",
+            "width": 1400,
+            "height": 1000
+          }
+        }
+      },
+      {
+        "id": "job-lens",
+        "order": 12,
+        "name": "Job Lens",
+        "eyebrow": "Desktop app · Local models",
+        "links": [
+          {
+            "label": "Project site",
+            "url": "https://devrei.github.io/job-lens/"
+          },
+          {
+            "label": "GitHub repository",
+            "url": "https://github.com/devrei/job-lens"
+          }
+        ],
+        "type": "Electron · Local LLM · Seven languages",
+        "headline": "Compare a job posting with your own profile.",
+        "summary": "A desktop app for a job search. Keep one career profile and an editable resume draft for each kind of role, paste a posting to see how it matches each target, and track applications and deadlines on a calendar. Everything is stored on your computer.",
+        "aiEngineering": "Comparisons call Ollama with a JSON schema for the reply. Every quote the model cites is checked word for word against the profile or posting it came from, and dates and applicant counts must be quoted to be shown. Posting text is treated as data, not instructions, and the model's confidence labels are marked as its own judgment.",
+        "tags": [
+          "Structured output",
+          "Grounded quotes",
+          "Local models",
+          "Ollama",
+          "Electron",
+          "SQLite"
+        ],
+        "image": {
+          "src": "/assets/job-lens.png",
+          "alt": "Job Lens project site showing a sample comparison of a job posting against three target roles",
+          "width": 1440,
+          "height": 1000,
+          "url": "https://devrei.github.io/job-lens/",
+          "linkLabel": "Open the Job Lens project site"
+        },
+        "index": {
+          "title": "Quote-checked job comparison",
+          "summary": "A local model compares a posting with your profile; every quote it cites is checked word for word.",
+          "tags": [
+            "Structured output",
+            "Grounded quotes",
+            "Ollama",
+            "Electron",
+            "SQLite"
+          ],
+          "image": {
+            "src": "/assets/job-lens.png",
+            "alt": "",
+            "width": 1440,
+            "height": 1000
+          }
+        },
+        "featured": {
+          "order": 11,
+          "url": "https://devrei.github.io/job-lens/",
+          "caption": "A local model compares job postings, and every quote it cites is checked.",
+          "linkLabel": "Open the Job Lens project site",
+          "image": {
+            "src": "/assets/job-lens.png",
+            "alt": "Job Lens project site showing a sample comparison of a job posting against three target roles",
+            "width": 1440,
+            "height": 1000
+          }
+        }
+      }
+    ]
+  },
+  "principles": {
+    "eyebrow": "Working principles",
+    "title": "Built to be understood.",
+    "items": [
+      {
+        "title": "Evidence stays visible",
+        "summary": "Interfaces show where numbers come from and make the underlying records explorable."
+      },
+      {
+        "title": "AI stays optional",
+        "summary": "Core information remains useful without a model, an account, or a hidden application server."
+      },
+      {
+        "title": "Details carry the product",
+        "summary": "Accessibility, responsive behavior, exports, URLs, tests, and documentation are part of the experience."
+      }
+    ]
+  },
+  "footer": {
+    "message": "More work is in progress.",
+    "links": [
+      {
+        "label": "github.com/devrei",
+        "url": "https://github.com/devrei"
+      }
+    ]
+  }
+}
+

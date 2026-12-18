@@ -11,6 +11,14 @@ python3 -m http.server 8000
 
 The site is deployed by GitHub Pages from the `main` branch.
 
+## Structured portfolio data
+
+[`portfolio.json`](portfolio.json) contains the site identity, hero, capability
+groups, featured order, all project content, principles, links and image metadata.
+It is the planned input for a future portfolio compiler. The current static HTML
+still renders the live site, so content changes must remain in sync until that
+compiler replaces the handwritten markup.
+
 ## Portfolio publishing tools
 
 - The theme follows the system preference on first visit. The sun/moon toggle
