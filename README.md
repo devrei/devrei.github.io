@@ -42,6 +42,9 @@ content directly in `index.html`.
 - Copy summary builds plain text from the existing project heading, description
   and links. Keep those fields meaningful; there is no duplicate export content
   to update.
+- Share opens the device's native share sheet when available and otherwise copies
+  the canonical portfolio URL. Site-wide Open Graph and Twitter/X metadata come
+  from `site.socialDescription` and `site.socialImage` in `portfolio.json`.
 
 The CSS is split by responsibility:
 
