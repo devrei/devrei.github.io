@@ -1,0 +1,34 @@
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .project-image-link img,
+  .hero-slide,
+  .ai-index-grid a {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .brand-mark,
+  .stack dd span,
+  .project-type,
+  .tags li,
+  .primary-link,
+  .secondary-link,
+  .theme-toggle,
+  .tool-button {
+    border-color: ButtonText;
+  }
+
+  .carousel-tabs button[aria-current="true"]::before {
+    background: Highlight;
+  }
+
+  .ai-callout,
+  .principle-grid article {
+    border-color: Highlight;
+  }
+}
+

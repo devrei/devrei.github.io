@@ -1,0 +1,243 @@
+@media print {
+  @page {
+    margin: 0.55in;
+  }
+
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+    --surface: #ffffff;
+    --panel: #ffffff;
+    --text: #111111;
+    --text-inverse: #ffffff;
+    --muted: #444444;
+    --line: #b8b8b8;
+    --accent: #9a3412;
+    --accent-dark: #7c2d12;
+    --positive-bg: #ffffff;
+    --positive-bg-soft: #f5f5f5;
+    --positive-border: #777777;
+    --positive-border-strong: #555555;
+    --positive-text: #222222;
+    --image-bg: #ffffff;
+    --image-bg-soft: #ffffff;
+    --shadow-soft: transparent;
+    --shadow-medium: transparent;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    background: #ffffff;
+    font-size: 10pt;
+    line-height: 1.45;
+  }
+
+  .site-header,
+  main,
+  footer {
+    width: 100%;
+  }
+
+  .site-header {
+    min-height: 0;
+    padding-bottom: 0.18in;
+  }
+
+  .header-actions,
+  .skip-link,
+  .hero-visual,
+  .ai-index,
+  .project-action,
+  .back-to-index,
+  .action-status,
+  .ai-index-toolbar,
+  .ai-index-more,
+  .tag-filter-status {
+    display: none !important;
+  }
+
+  .brand {
+    color: #111111;
+  }
+
+  .brand-mark {
+    border-color: #9a3412;
+    box-shadow: none;
+  }
+
+  .print-contact {
+    display: block;
+    margin: 0;
+    color: #444444;
+    font-size: 8.5pt;
+  }
+
+  .hero {
+    display: block;
+    min-height: 0;
+    padding-block: 0.35in;
+  }
+
+  h1 {
+    max-width: none;
+    margin-bottom: 0.12in;
+    font-size: 30pt;
+    line-height: 1;
+  }
+
+  .hero-copy {
+    max-width: 7.2in;
+    font-size: 12pt;
+  }
+
+  .stack {
+    max-width: none;
+    margin-top: 0.2in;
+    padding: 0.14in;
+    border-color: #b8b8b8;
+    background: #ffffff;
+    box-shadow: none;
+  }
+
+  .stack dd span,
+  .project-type,
+  .tags li {
+    border-color: #999999;
+    background: #ffffff;
+    color: #222222;
+  }
+
+  .work,
+  .principles {
+    padding-block: 0.3in;
+    border-color: #b8b8b8;
+  }
+
+  .work-heading {
+    margin-bottom: 0.35in;
+  }
+
+  .section-heading h2,
+  .project-heading h3 {
+    font-size: 22pt;
+  }
+
+  .project-entry {
+    break-before: page;
+  }
+
+  .project-entry:first-of-type {
+    break-before: auto;
+  }
+
+  .project-entry + .project-entry {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .project-heading {
+    align-items: flex-start;
+    gap: 0.12in;
+    margin-bottom: 0.18in;
+    text-align: left;
+    break-after: avoid;
+  }
+
+  .entry-links {
+    justify-content: flex-start;
+    gap: 0.08in;
+  }
+
+  .entry-links a {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #111111;
+    font-size: 8.5pt;
+    font-weight: 600;
+  }
+
+  .entry-links a::after {
+    content: " (" attr(href) ")";
+    color: #444444;
+    font-weight: 400;
+  }
+
+  .project-card {
+    overflow: visible;
+    border-color: #999999;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .project-copy {
+    display: block;
+    padding: 0.22in;
+  }
+
+  .project-copy h4 {
+    font-size: 16pt;
+  }
+
+  .project-copy > p:not(.project-type) {
+    font-size: 10pt;
+  }
+
+  .ai-callout {
+    margin-top: 0.16in;
+    padding: 0.14in 0.16in;
+    border-color: #555555;
+    background: #f5f5f5;
+    break-inside: avoid;
+  }
+
+  .project-image-link {
+    border-color: #999999;
+    background: #ffffff;
+    break-inside: avoid;
+  }
+
+  .project-image-link img {
+    max-height: 3.2in;
+    object-fit: contain;
+  }
+
+  .principle-grid {
+    gap: 0.12in;
+  }
+
+  .principle-grid article {
+    border-color: #9a3412;
+    background: #ffffff;
+    break-inside: avoid;
+  }
+
+  footer {
+    min-height: 0;
+    padding-top: 0.2in;
+  }
+
+  body[data-print-project] .hero,
+  body[data-print-project] .work > .section-heading,
+  body[data-print-project] .principles,
+  body[data-print-project] footer,
+  body[data-print-project] .project-entry:not(.is-print-target) {
+    display: none;
+  }
+
+  body[data-print-project] .work {
+    padding: 0.25in 0 0;
+    border-top: 0;
+  }
+
+  body[data-print-project] .project-entry.is-print-target {
+    display: block;
+    break-before: auto;
+  }
+}
+

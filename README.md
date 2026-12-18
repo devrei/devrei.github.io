@@ -21,6 +21,13 @@ The site is deployed by GitHub Pages from the `main` branch.
   and links. Keep those fields meaningful; there is no duplicate export content
   to update.
 
+The CSS is split by responsibility:
+
+- `styles/tokens.css` owns light, dark and system-aware design tokens.
+- `styles/site.css` owns the screen layout and components.
+- `styles/accessibility.css` owns reduced-motion and forced-color overrides.
+- `styles/print.css` owns full-portfolio and single-project printing.
+
 ## Capability counts
 
 The hero counts cover the projects in Selected work, including their data
