@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{DESCRIPTION}}">
+    <link rel="canonical" href="{{CANONICAL_URL}}">
+    <meta name="theme-color" content="#f6f7f9" data-theme-color>
+    <meta property="og:title" content="{{TITLE}}">
+    <meta property="og:description" content="{{SOCIAL_DESCRIPTION}}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{CANONICAL_URL}}">
+    <title>{{TITLE}}</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <script>
+      (() => {
+        try {
+          const savedTheme = localStorage.getItem("devrei-theme");
+          document.documentElement.dataset.theme = ["light", "dark"].includes(savedTheme)
+            ? savedTheme
+            : "system";
+        } catch {
+          document.documentElement.dataset.theme = "system";
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="/styles/tokens.css?v=20261218-1">
+    <link rel="stylesheet" href="/styles/site.css?v=20261218-1">
+    <link rel="stylesheet" href="/styles/accessibility.css?v=20261218-1">
+    <link rel="stylesheet" href="/styles/print.css?v=20261218-1">
+    <script src="/script.js?v=20261218-4" defer></script>
+  </head>
+  <body>
+{{BODY}}
+  </body>
+</html>

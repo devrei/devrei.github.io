@@ -6,6 +6,7 @@
     "repository": "https://github.com/devrei/devrei.github.io",
     "title": "Devrei — Selected work",
     "description": "Selected data products and browser-based AI work by Devrei.",
+    "socialDescription": "Data-rich web experiences and browser-based AI tools with visible evidence.",
     "navigation": [
       {
         "label": "Selected work",
@@ -20,6 +21,10 @@
   "hero": {
     "eyebrow": "Selected portfolio",
     "title": "AI systems, made inspectable.",
+    "titleLines": [
+      "AI systems,",
+      "made inspectable."
+    ],
     "summary": "I build agents, evaluations and data-rich web experiences that keep their evidence visible—from multimodal benchmarks and MCP tools to checked, browser-based AI workflows.",
     "capabilities": [
       {

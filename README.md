@@ -3,7 +3,8 @@
 The source for [devrei.github.io](https://devrei.github.io/), a small static
 portfolio landing page linking to selected projects.
 
-No build step is required. Serve the repository root with any static server:
+No build step is required to serve the committed site. Serve the repository root
+with any static server:
 
 ```sh
 python3 -m http.server 8000
@@ -11,13 +12,26 @@ python3 -m http.server 8000
 
 The site is deployed by GitHub Pages from the `main` branch.
 
-## Structured portfolio data
+## Portfolio compiler
 
-[`portfolio.json`](portfolio.json) contains the site identity, hero, capability
-groups, featured order, all project content, principles, links and image metadata.
-It is the planned input for a future portfolio compiler. The current static HTML
-still renders the live site, so content changes must remain in sync until that
-compiler replaces the handwritten markup.
+[`portfolio.json`](portfolio.json) is the source of truth for the site identity,
+hero, capability groups, featured order, all project content, principles, links
+and image metadata. Generate the static page after changing it:
+
+```sh
+node scripts/build-portfolio.mjs
+```
+
+The generated `index.html` remains committed so GitHub Pages can serve it without
+a build service. CI or a local review can detect drift without changing files:
+
+```sh
+node scripts/build-portfolio.mjs --check
+```
+
+Presentation markup lives in `index.template.html`; the compiler combines it with
+the JSON into accessible, SEO-friendly static HTML. Do not edit generated project
+content directly in `index.html`.
 
 ## Portfolio publishing tools
 
@@ -39,8 +53,8 @@ The CSS is split by responsibility:
 ## Capability counts
 
 The hero counts cover the projects in Selected work, including their data
-pipelines and AI tools. Update the counts in `index.html` when that set or a
-project's capabilities change:
+pipelines and AI tools. Update `hero.capabilities` in `portfolio.json` when that
+set or a project's capabilities change, then regenerate `index.html`:
 
 - Go: numcheck, Memory Arena, Hwatu Arena, Northstar.
 - TypeScript: numcheck, Memory Arena, Hwatu Arena, Hangul, Community, Ring of Fire, Editorial Planner.
