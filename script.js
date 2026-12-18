@@ -27,7 +27,7 @@ function syncThemeToggle(preference = savedTheme()) {
   themeToggle.setAttribute("aria-label", label);
   themeToggle.title = label;
   themeToggle.querySelectorAll("[data-theme-icon]").forEach((icon) => {
-    icon.hidden = icon.dataset.themeIcon !== nextTheme;
+    icon.toggleAttribute("hidden", icon.dataset.themeIcon !== nextTheme);
   });
 }
 
