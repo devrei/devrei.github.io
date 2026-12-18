@@ -1,3 +1,147 @@
+const siteTools = document.querySelector("[data-site-tools]");
+const themeSelect = document.querySelector("[data-theme-select]");
+const themeColor = document.querySelector("[data-theme-color]");
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+function savedTheme() {
+  try {
+    const value = localStorage.getItem("devrei-theme");
+    return value === "light" || value === "dark" ? value : "system";
+  } catch {
+    return "system";
+  }
+}
+
+function resolvedTheme(preference = savedTheme()) {
+  return preference === "system" ? (systemDark.matches ? "dark" : "light") : preference;
+}
+
+function syncThemeColor(preference = savedTheme()) {
+  if (themeColor) themeColor.content = resolvedTheme(preference) === "dark" ? "#111315" : "#f6f7f9";
+}
+
+function setTheme(preference) {
+  document.documentElement.dataset.theme = preference;
+  try {
+    if (preference === "system") localStorage.removeItem("devrei-theme");
+    else localStorage.setItem("devrei-theme", preference);
+  } catch {
+    // The theme still applies for this page when storage is unavailable.
+  }
+  syncThemeColor(preference);
+}
+
+if (siteTools && themeSelect) {
+  const preference = savedTheme();
+  themeSelect.value = preference;
+  setTheme(preference);
+  themeSelect.addEventListener("change", () => setTheme(themeSelect.value));
+  systemDark.addEventListener("change", () => {
+    if (savedTheme() === "system") syncThemeColor("system");
+  });
+  siteTools.hidden = false;
+} else {
+  syncThemeColor();
+}
+
+const actionStatus = document.querySelector("[data-action-status]");
+let statusTimer;
+
+function showStatus(message) {
+  if (!actionStatus) return;
+  window.clearTimeout(statusTimer);
+  actionStatus.textContent = message;
+  statusTimer = window.setTimeout(() => {
+    actionStatus.textContent = "";
+  }, 3200);
+}
+
+function plainText(value) {
+  return value?.textContent.replace(/\s+/g, " ").trim() ?? "";
+}
+
+function projectSummary(project) {
+  const title = plainText(project.querySelector("h3"));
+  const type = plainText(project.querySelector(".project-type"));
+  const headline = plainText(project.querySelector(".project-copy h4"));
+  const summary = [...project.querySelector(".project-copy").children]
+    .find((child) => child.matches("p:not(.project-type)"));
+  const links = [...project.querySelectorAll(".entry-links a")]
+    .map((link) => `${plainText(link)}: ${link.href}`)
+    .join("\n");
+
+  return [
+    title,
+    type,
+    headline,
+    plainText(summary),
+    links ? `Links\n${links}` : "",
+  ].filter(Boolean).join("\n\n");
+}
+
+async function copyPlainText(text) {
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.setAttribute("readonly", "");
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  document.body.append(textarea);
+  textarea.select();
+  const copied = document.execCommand("copy");
+  textarea.remove();
+  if (!copied) throw new Error("Copy was not available");
+}
+
+function clearPrintProject() {
+  delete document.body.dataset.printProject;
+  document.querySelector(".project-entry.is-print-target")?.classList.remove("is-print-target");
+}
+
+function printProject(project) {
+  clearPrintProject();
+  document.body.dataset.printProject = project.id;
+  project.classList.add("is-print-target");
+  window.requestAnimationFrame(() => window.print());
+}
+
+document.querySelector("[data-print-all]")?.addEventListener("click", () => {
+  clearPrintProject();
+  window.print();
+});
+
+window.addEventListener("afterprint", clearPrintProject);
+
+document.querySelectorAll(".project-entry").forEach((project) => {
+  const links = project.querySelector(".entry-links");
+  if (!links) return;
+
+  const copy = document.createElement("button");
+  copy.type = "button";
+  copy.className = "secondary-link project-action";
+  copy.textContent = "Copy summary";
+  copy.addEventListener("click", async () => {
+    try {
+      await copyPlainText(projectSummary(project));
+      showStatus(`${plainText(project.querySelector("h3"))} summary copied as plain text.`);
+    } catch {
+      showStatus("Copy is unavailable in this browser. Try selecting the project text instead.");
+    }
+  });
+
+  const print = document.createElement("button");
+  print.type = "button";
+  print.className = "secondary-link project-action";
+  print.textContent = "Print project";
+  print.addEventListener("click", () => printProject(project));
+
+  links.append(copy, print);
+});
+
 const carousel = document.querySelector("[data-carousel]");
 
 if (carousel) {

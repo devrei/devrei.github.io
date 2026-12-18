@@ -11,6 +11,16 @@ python3 -m http.server 8000
 
 The site is deployed by GitHub Pages from the `main` branch.
 
+## Portfolio publishing tools
+
+- The Theme control supports the system preference plus explicit light and dark
+  modes. An explicit choice is saved in local storage.
+- Print / PDF opens the browser print dialog with an ink-friendly full-portfolio
+  layout. Each detailed project also gets its own Print project action.
+- Copy summary builds plain text from the existing project heading, description
+  and links. Keep those fields meaningful; there is no duplicate export content
+  to update.
+
 ## Capability counts
 
 The hero counts cover the projects in Selected work, including their data

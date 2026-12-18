@@ -5,15 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Selected data products and browser-based AI work by Devrei.">
     <link rel="canonical" href="https://devrei.github.io/">
-    <meta name="theme-color" content="#f6f7f9">
+    <meta name="theme-color" content="#f6f7f9" data-theme-color>
     <meta property="og:title" content="Devrei — Selected work">
     <meta property="og:description" content="Data-rich web experiences and browser-based AI tools with visible evidence.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://devrei.github.io/">
     <title>Devrei — Selected work</title>
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <script>
+      (() => {
+        try {
+          const savedTheme = localStorage.getItem("devrei-theme");
+          document.documentElement.dataset.theme = ["light", "dark"].includes(savedTheme)
+            ? savedTheme
+            : "system";
+        } catch {
+          document.documentElement.dataset.theme = "system";
+        }
+      })();
+    </script>
     <link rel="stylesheet" href="/styles.css">
-    <script src="/script.js?v=20261213-2" defer></script>
+    <script src="/script.js?v=20261218-1" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -23,10 +35,24 @@
         <span class="brand-mark" aria-hidden="true"></span>
         Devrei
       </a>
-      <nav aria-label="Primary navigation">
-        <a href="#work">Selected work</a>
-        <a href="https://github.com/devrei">GitHub</a>
-      </nav>
+      <div class="header-actions">
+        <nav aria-label="Primary navigation">
+          <a href="#work">Selected work</a>
+          <a href="https://github.com/devrei">GitHub</a>
+        </nav>
+        <div class="site-tools" aria-label="Portfolio display options" data-site-tools hidden>
+          <label class="theme-control">
+            <span>Theme</span>
+            <select data-theme-select aria-label="Color theme">
+              <option value="system">System</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </label>
+          <button class="tool-button" type="button" data-print-all>Print / PDF</button>
+        </div>
+      </div>
+      <p class="print-contact">devrei.github.io · github.com/devrei</p>
     </header>
 
     <main id="main">
@@ -1120,6 +1146,8 @@
       <span aria-hidden="true">↑</span>
       Back to list
     </a>
+
+    <p class="action-status" role="status" aria-live="polite" data-action-status></p>
 
     <footer>
       <p>More work is in progress.</p>
